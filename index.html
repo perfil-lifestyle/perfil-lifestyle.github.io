@@ -700,18 +700,34 @@ const TY={};'praia-dois-irmaos praia-lendo-longe praia-nadando-cima praia-drone 
 const seenKey=w=>'malu.seen.'+w;
 const combos=(a,k)=>k===0?[[]]:a.flatMap((x,i)=>combos(a.slice(i+1),k-1).map(c=>[x,...c]));
 let rowWhy='';
-const doDraw=()=>{const pool=P3[where].pool;let seen=new Set((store.get(seenKey(where),'')||'').split(',').filter(Boolean));
+/* fotos parecidas entre si: nunca saem juntas, e evita repetir o grupo do sorteio anterior */
+const FAM=[['bike',/esporte-bike/],['cordas',/esporte-cordas/],['saco',/muay-(saco|soco)/],['lendo',/praia-lendo/],['medit',/praia-meditacao/],['silh',/silhueta|por-do-sol|corrida-sol/],['alto',/praia-drone|nadando-cima|surf-drone|natacao-piscina|standup/],['pedra',/trilha-(penhasco|pedra|rocha-mar|azul|mirante|vista|vento|bracos|ceu)/],['pe',/trilha-(botas?|tenis)|pes-areia/],['agua',/trilha-(cachoeira|rio)/],['grupo',/trilha-(grupo|amigas|duas)/],['mata',/trilha-(mata|floresta|mochila|caminho|neblina|folhas|morro)/],['corre',/esporte-corrida$|praia-corrida/],['prancha',/praia-surf|praia-prancha2|surf-prancha-cabeca/],['luva',/esporte-luva|esporte-faixa|muay-boxe/]];
+const fam=n=>{for(const[k,re]of FAM)if(re.test(n))return k;return n};
+const doDraw=()=>{const pool=P3[where].pool,inPool=new Set(pool.map(x=>x[1]));
+ let seen=new Set((store.get(seenKey(where),'')||'').split(',').filter(n=>inPool.has(n)));
+ if(pool.filter(x=>!seen.has(x[1])&&!prevImgs.includes(x[1])).length<3)seen=new Set();
  const byT=k=>pool.filter(x=>TY[x[1]]===k);
- const unseen=k=>byT(k).filter(x=>!seen.has(x[1])&&!prevImgs.includes(x[1]));
- let types=order.filter(k=>byT(k).length);
- if(types.filter(k=>unseen(k).length).length<3){seen=new Set();}
- const opts=combos(types,3).filter(c=>c.every(k=>unseen(k).length)).map(c=>{const ds=new Set(c.map(k=>A[k].d)).size;const u=c.filter(k=>unseen(k).length).length;return[c,(ds===3?4:ds===2?1:.2)*(u===3?3:u===2?.5:.05)*c.reduce((a,k)=>a*(1+Math.min(unseen(k).length,6)/6),1)]});
+ const nUn=k=>byT(k).filter(x=>!seen.has(x[1])).length;
+ const types=order.filter(k=>byT(k).length);
+ const opts=combos(types,3).map(c=>{const ds=new Set(c.map(k=>A[k].d)).size;const u=c.filter(k=>nUn(k)).length;return[c,(ds===3?3:ds===2?1:.3)*(u===3?4:u===2?.4:.03)*c.reduce((a,k)=>a*(.2+Math.min(nUn(k),6)/6),1)]});
+ const prevF=new Set(prevImgs.map(fam)),usedF=new Set();
+ const famUn=f=>pool.filter(y=>!seen.has(y[1])&&fam(y[1])===f).length;
+ if(types.filter(k=>nUn(k)).length<3){
+  /* sobram poucos tipos com fotos novas: completa com fotos ainda não vistas, todas diferentes entre si */
+  const un=shuffle(pool.filter(x=>!seen.has(x[1])&&!prevImgs.includes(x[1])));drawn=[];
+  for(const x of un)if(drawn.length<3&&!usedF.has(fam(x[1]))){drawn.push(x);usedF.add(fam(x[1]))}
+  for(const x of un)if(drawn.length<3&&!drawn.includes(x))drawn.push(x);
+  drawn.sort((a,b)=>A[TY[a[1]]].d-A[TY[b[1]]].d);drawn.forEach(x=>seen.add(x[1]));
+  rowWhy='Fotos que você ainda não viu, cada uma de um jeito diferente.';
+ }else{
  let t=opts.reduce((a,x)=>a+x[1],0),r=Math.random()*t,pick=opts[0][0];for(const o of opts){r-=o[1];if(r<=0){pick=o[0];break}}
  pick.sort((a,b)=>A[a].d-A[b].d);
- drawn=pick.map(k=>{const u=unseen(k),c=u.length?u:byT(k).filter(x=>!prevImgs.includes(x[1]));const x=shuffle(c.length?c:byT(k))[0];seen.add(x[1]);return x});
- store.set(seenKey(where),[...seen].join(','));
+ drawn=pick.map(k=>{const c=byT(k).filter(x=>!prevImgs.includes(x[1]));const sc=x=>(seen.has(x[1])?0:100)+(usedF.has(fam(x[1]))?0:200)+(prevF.has(fam(x[1]))?0:15)+famUn(fam(x[1]));
+  const best=Math.max(...c.map(sc));const x=shuffle(c.filter(y=>sc(y)===best))[0]||shuffle(byT(k))[0];seen.add(x[1]);usedF.add(fam(x[1]));return x});
  const ds=pick.map(k=>A[k].d);
  rowWhy=new Set(ds).size===3?'Uma de longe, uma de meia distância e uma de perto: juntas, formam uma linha bonita no seu perfil.':'Três tipos diferentes de foto: postadas em sequência, o seu perfil não fica repetitivo.';
+ }
+ store.set(seenKey(where),[...seen].join(','));
  prevImgs=drawn.map(x=>x[1]);renderDraw();
  const a=$('again');a.hidden=false;
  a.classList.remove('shake');void a.offsetWidth;a.classList.add('shake')};
