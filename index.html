@@ -768,14 +768,15 @@ const uniq=a=>{const s=new Set();return a.filter(x=>!s.has(x[1])&&s.add(x[1]))};
 const ALLI=[...Object.values(K).flatMap(k=>k.c),...XP.praia,...XP.trilha,...XP.esporte],nmI=(...ns)=>ns.map(n=>ALLI.find(x=>x[1]===n)).filter(Boolean);
 const P3={praia:{n:'Praia',img:'praia-dois-irmaos',pool:uniq([...K.praia.c,K.surf.c[0],K.surf.c[2],K.surf.c[3],...XP.praia,...nmI('surf-onda','surf-remando','surf-drone-onda','esporte-corrida','esporte-volei')])},
  trilha:{n:'Trilha',img:'trilha-vista',pool:uniq([...K.trilha.c,K.novo.c[3],...XP.trilha])},
- /* só os esportes dela: surf, natação, muay thai, corrida, futevôlei e bike */
+ /* só os esportes dela: surf, natação, muay thai, corrida, futevôlei e bike, mais fotos de treino que servem para todos */
  esporte:{n:'Esporte',img:'muay-chute',pool:uniq([...K.surf.c,...K.nat.c,...K.muay.c,...nmI(
   'surf-prancha-cabeca','surf-drone-onda','surf-remando','surf-drone-mar','praia-parafina','praia-mergulho',
   'esporte-largada','esporte-oculos-natacao',
   'muay-saco','muay-soco','muay-depois','muay-boxe',
   'esporte-corrida','esporte-corrida-sol','esporte-alongamento','esporte-cadarco','praia-correndo-longe',
   'esporte-volei','praia-volei-areia','esporte-vitamina',
-  'esporte-bike-capacete','esporte-bike-parada','esporte-bike-costas','esporte-bike-campo','esporte-bike-sol')])}};
+  'esporte-bike-capacete','esporte-bike-parada','esporte-bike-costas','esporte-bike-campo','esporte-bike-sol',
+  'esporte-kettlebell','esporte-prancha-abdominal','esporte-pular-corda')])}};
 const tipFor=f=>/natacao|standup|surf-|boiando|nadando|praia-drone|mar-dois/.test(f)?'Na água, o azul pode exagerar. Se ficar azul demais, tire 5 pontos de Saturação.':/bike-sol|praia-surf|silhueta|reflexo|corrida-sol|contraluz|por-do-sol/.test(f)?'Contra o sol: suba Sombras para +30 para aparecer o rosto, ou deixe virar silhueta de propósito.':/faixa|luva|muay|kettlebell|cordas|pilates|escalada|pular-corda|vitamina/.test(f)?'Dentro da academia a luz é amarelada. Baixe a Temperatura (−5 a −10) antes de aplicar o clima.':/trilha/.test(f)?'O verde da mata costuma ficar escuro. Sombras +20 e Vibração +10 ajudam.':'Céu estourado de branco? Realces −30 resolve.';
 let where='',drawn=[],prevImgs=[];
 const shuffle=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
