@@ -165,7 +165,13 @@ a.real[hidden]{display:none}
 .dc .ed{background:#f3e9d8;border-radius:14px;padding:10px 12px;font-size:14.5px}
 .dc .ed b{color:#132126}
 .dc a.pin{align-self:flex-start;min-height:40px;font-size:14px;margin-top:auto}
-.again{background:#fff!important;color:var(--sol)!important;border-color:#fff!important;font-weight:700;margin-top:18px}
+.againw{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:26px}
+.again{background:#fff!important;color:var(--sol)!important;border:0!important;font:800 clamp(20px,2.6vw,26px) Archivo,sans-serif;min-height:68px;padding:0 34px;border-radius:99px;box-shadow:0 10px 0 rgba(0,0,0,.18),0 18px 40px rgba(0,0,0,.25);gap:12px;transition:transform .15s,box-shadow .15s}
+.again:hover{transform:translateY(-2px)}.again:active{transform:translateY(6px);box-shadow:0 4px 0 rgba(0,0,0,.18),0 8px 20px rgba(0,0,0,.2)}
+.again .dice{font-size:1.3em;display:inline-block}
+.dl{margin:0;font-size:15px;opacity:.92;text-align:center}
+@media(max-width:520px){.again{width:100%;justify-content:center;padding:0 18px}}
+@media(prefers-reduced-motion:no-preference){.again.shake .dice{animation:roll .6s ease-out}@keyframes roll{0%{transform:rotate(0) scale(1)}40%{transform:rotate(200deg) scale(1.35)}100%{transform:rotate(360deg) scale(1)}}.again:not([hidden]){animation:breathe 2.4s ease-in-out infinite}@keyframes breathe{50%{box-shadow:0 10px 0 rgba(0,0,0,.18),0 18px 40px rgba(0,0,0,.25),0 0 0 10px rgba(255,255,255,.25)}}}
 @media(prefers-reduced-motion:no-preference){.dc{animation:pop .45s both}.dc:nth-child(2){animation-delay:.08s}.dc:nth-child(3){animation-delay:.16s}@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}}
 
 /* ideias por esporte */
@@ -333,7 +339,7 @@ footer{background:#0b1a20;color:#a9bcc0;font-size:14px}
     <div class="go3" id="go3"></div>
     <div class="cl3"><span>Edição com o clima:</span><div class="row" id="clima3"></div></div>
     <div class="draw" id="draw" aria-live="polite"></div>
-    <button type="button" class="again" id="again" hidden>Sortear outras 3</button>
+    <div class="againw"><button type="button" class="again" id="again" hidden><span class="dice" aria-hidden="true">🎲</span>Sortear outras 3 fotos</button><p class="dl" id="dl" hidden></p></div>
   </div>
 </section>
 
@@ -561,18 +567,98 @@ $('bar').addEventListener('input',e=>{const v=e.target.value;$('baf').style.clip
 setC('our');
 
 /* agora: sorteio */
-const P3={praia:{n:'Praia',img:'praia-dois-irmaos',pool:[...K.praia.c,K.surf.c[0],K.surf.c[2],K.surf.c[3]]},
- trilha:{n:'Trilha',img:'trilha-vista',pool:[...K.trilha.c,K.novo.c[3]]},
- esporte:{n:'Esporte',img:'muay-chute',pool:[K.surf.c[1],...K.nat.c,...K.muay.c,K.novo.c[0],K.novo.c[1],K.novo.c[2]]}};
-const tipFor=f=>/natacao|standup|surf-/.test(f)?'Na água, o azul pode exagerar. Se ficar azul demais, tire 5 pontos de Saturação.':/bike-sol|praia-surf/.test(f)?'Contra o sol: suba Sombras para +30 para aparecer o rosto, ou deixe virar silhueta de propósito.':/faixa|luva|muay|kettlebell/.test(f)?'Dentro da academia a luz é amarelada. Baixe a Temperatura (−5 a −10) antes de aplicar o clima.':/trilha/.test(f)?'O verde da mata costuma ficar escuro. Sombras +20 e Vibração +10 ajudam.':'Céu estourado de branco? Realces −30 resolve.';
+const XP={praia:[
+  ['Momento','praia-lendo','Livro na areia','Deite de barriga para cima com o livro aberto contra o céu. Quem fotografa fica de pé, ao lado da sua cabeça.','Momento','reading book beach aesthetic'],
+  ['Paisagem','praia-lendo-longe','Lendo de longe','Quem fotografa vai uns 15 passos para trás. Você pequena na areia, o mar ocupando a maior parte da foto.','Paisagem: dá respiro','beach reading wide shot photo'],
+  ['Momento','praia-lendo-pedra','Lendo nas pedras','Sente nas pedras do canto da praia (Arpoador, por exemplo). Quem fotografa fica de lado, com o mar atrás.','Momento','reading on rocks by the sea'],
+  ['Momento','praia-espreguicadeira','Na cadeira de praia','Chapéu, livro ou água de coco. Quem fotografa fica de lado, um pouco atrás, com o mar no fundo.','Momento','beach chair hat aesthetic photo'],
+  ['Retrato','praia-mar-dois-irmaos','No mar com o Dois Irmãos','Você dentro d’água, com o morro atrás. Quem fotografa fica na beira, celular bem baixo, quase na água.','Retrato: mostra o rosto','ipanema sea portrait sunset'],
+  ['Fim do dia','praia-contraluz','Contraluz na água','Você dentro do mar, de frente para quem fotografa, com o sol atrás de você. Toque no sol na tela.','Momento','backlit sea photo girl'],
+  ['Na água','praia-nadando-cima','Nadando no azul','Quem fotografa sobe numa pedra ou mureta e aponta o celular para baixo. Você pequena no meio da água.','Paisagem: dá respiro','swimming sea from above photo'],
+  ['Na água','praia-drone','Um pontinho no mar','Se alguém tiver drone, ótimo. Senão, do alto do mirante, com zoom: você bem pequena no mar.','Paisagem: a foto mais salva','aerial swimmer turquoise sea'],
+  ['Na água','praia-boiando','Boiando','Boie de olhos fechados. Quem fotografa fica de pé na água, ao lado da sua cabeça, celular um pouco acima.','Momento','floating in the sea photo'],
+  ['Manhã','praia-yoga','Alongamento na areia','Cedo, com a praia vazia. Quem fotografa fica de lado, agachado, com o mar no fundo.','Esporte em ação','beach yoga morning photo'],
+  ['Manhã','praia-meditacao','Respiro de manhã','Sente na canga de olhos fechados. Quem fotografa fica de frente, na sua altura.','Retrato: mostra o rosto','beach meditation morning photo'],
+  ['Manhã','praia-meditacao2','Pernas cruzadas na beira','Sente perto da água, mãos nos joelhos. Quem fotografa fica de lado, com o horizonte reto.','Momento','beach meditation photo ideas'],
+  ['Fim do dia','praia-yoga-silhueta','Silhueta sentada','Sente de frente para o pôr do sol. Quem fotografa fica atrás, celular baixo, e toca no céu para escurecer.','De costas','sunset silhouette sitting beach'],
+  ['Momento','praia-onda-pedra','A onda batendo','Fique na pedra (longe do perigo) e espere a onda bater atrás. Quem fotografa segura o botão.','Momento','wave splash rocks photo girl'],
+  ['Retrato','praia-volei-areia','Deitada na areia com a bola','Deite na areia com o rosto apoiado na bola. Quem fotografa fica de joelhos, na altura do seu rosto, com o sol de lado.','Retrato: mostra o rosto','beach portrait lying on sand smile'],
+  ['Detalhe','praia-canga','A canga e os óculos','Antes de ir embora: canga, óculos e chapéu na areia. Foto de cima, de pé, celular paralelo ao chão.','Detalhe para intercalar','beach towel flat lay aesthetic'],
+  ['Detalhe','praia-chapeu','Chapéu e protetor na areia','Arrume chapéu, óculos e protetor (sem marca aparecendo). De cima, com a sua sombra fora da foto.','Detalhe para intercalar','beach essentials flat lay sand'],
+  ['Fim do dia','praia-silhueta','Silhueta no pôr do sol','Fique de pé na beira, de costas. Quem fotografa toca no céu na tela: a foto escurece e você vira silhueta.','De costas','sunset silhouette girl beach'],
+  ['Fim do dia','praia-reflexo','Caminhando no reflexo','Caminhe na areia molhada, perto da água. Quem fotografa fica longe e pega o reflexo do sol no chão.','Paisagem: dá respiro','sunset walk beach reflection photo'],
+  ['Momento','praia-corrida','Correndo para o mar','Corra em direção à água. Quem fotografa fica parado atrás de você, segurando o botão (várias fotos seguidas).','Momento','running to the sea photo']],
+ trilha:[
+  ['Detalhe','trilha-botas','A bota no chão de terra','Antes de começar: bota, meia e folhas no chão. Celular bem perto, apontado para baixo.','Detalhe para intercalar','hiking boots close up trail'],
+  ['Detalhe','trilha-bota','O passo','Quem fotografa agacha atrás e pega só o seu pé dando um passo. Fundo verde desfocado.','Detalhe para intercalar','hiking boot step close up'],
+  ['Prêmio','trilha-rio','No poço do rio','Dentro d’água, braços abertos. Quem fotografa fica na margem, de frente, com a mata atrás.','Momento','natural pool jungle girl photo'],
+  ['Prêmio','trilha-cachoeira-rosto','Rosto molhado na cachoeira','Você dentro d’água com a cachoeira atrás. Do ombro para cima, celular na altura do seu rosto.','Retrato: mostra o rosto','waterfall portrait girl photo'],
+  ['Com amigas','trilha-grupo-mata','Fila na trilha','Quem fotografa fica no fim da fila, de costas para todas. A trilha estreita aparece inteira.','De costas','friends hiking trail back view'],
+  ['No caminho','trilha-mata','Entrando na mata','Quem fotografa fica parado e você segue andando. Você pequena, a mata enorme.','De costas','jungle trail hiker back view'],
+  ['No caminho','trilha-floresta','O caminho entre as árvores','A trilha começa embaixo da foto e leva até você, lá no meio. Celular na altura do peito.','Paisagem: dá respiro','forest path hiker photo'],
+  ['No caminho','trilha-folhas','Entre as folhas','Quem fotografa usa uma folha bem perto da lente, desfocada, e pega você ao fundo.','Momento','jungle leaves framing photo'],
+  ['Topo','trilha-penhasco','Sentada lá em cima','Sente na beira (sempre em lugar seguro). Quem fotografa vai bem longe, você pequena no canto.','Paisagem: a foto mais salva','sitting on cliff above sea'],
+  ['Topo','trilha-pedra-mar','Olhando o mar do alto','De costas, sentada na pedra, mochila do lado. Quem fotografa fica atrás, na sua altura.','De costas','sitting rock ocean view back'],
+  ['Topo','trilha-rocha-mar','Na pedra, de costas','Sente na pedra com o mar na frente. Quem fotografa fica bem atrás, celular na altura do seu ombro.','De costas','back view sitting rock sea'],
+  ['Topo','trilha-azul','Céu e mar azuis','Você sentada de costas, o horizonte reto no meio da foto, só azul em volta.','De costas','girl sitting cliff blue sea'],
+  ['Topo','trilha-mirante-mar','Pequena no mirante','Quem fotografa vai bem para trás. Você em pé na ponta da pedra, a água enorme embaixo.','Paisagem: a foto mais salva','cliff viewpoint tiny person sea'],
+  ['Topo','trilha-mirante','Sentada no mirante','Do alto de uma pedra atrás de você, celular para baixo. Você pequena, o mar e o verde em volta.','Paisagem','viewpoint from above sitting'],
+  ['Topo','trilha-vento','Cabelo ao vento','Sentada de lado na pedra, olhando a vista. Quem fotografa espera o vento e segura o botão.','Momento','hair in wind cliff photo'],
+  ['Fim do dia','trilha-por-do-sol','Pôr do sol no topo','Fique de pé numa pedra, de frente para o sol. Quem fotografa vai para trás e toca no céu para escurecer.','Paisagem: a foto mais salva','sunset mountain silhouette woman'],
+  ['No caminho','trilha-morro','Subindo o morro','Quem fotografa fica mais baixo no caminho. Você subindo, o céu azul em cima.','De costas','hiking up hill photo'],
+  ['Com amigas','trilha-grupo-morro','Turma no caminho','Quem fotografa fica atrás do grupo, pegando a trilha e a montanha no fundo.','Momento','group hiking mountain photo'],
+  ['Com amigas','trilha-amigas','Rindo com as amigas','No meio da trilha, todo mundo rindo de alguma coisa. Rajada, de perto.','Momento','friends hiking laughing photo'],
+  ['Com amigas','trilha-duas','Duas de costas','Você e uma amiga andando lado a lado, de costas. Quem fotografa fica parado atrás.','De costas','two friends hiking back view'],
+  ['Começo','trilha-neblina','Trilha com neblina','Dia nublado também rende foto. Você de lado, olhando a mata. Quem fotografa fica parado, uns passos atrás.','De costas','foggy forest hike photo'],
+  ['No caminho','trilha-mochila','A mochila e a mata','Você de costas entre as árvores. Celular na altura da cintura, com a trilha no meio da foto.','De costas','hiking backpack back view photo'],
+  ['Pausa','trilha-sorriso','Pausa para respirar','Pare no caminho, olhe para cima e sorria. Quem fotografa fica um pouco abaixo de você.','Retrato: mostra o rosto','hiking portrait candid forest'],
+  ['Pausa','trilha-descanso','Sentada na pedra','Sente numa pedra do caminho, mochila no ombro. Quem fotografa agacha na sua altura.','Retrato: mostra o rosto','hiker sitting rock smile photo'],
+  ['Topo','trilha-bracos','Braços abertos no topo','Você de costas, braços abertos. Quem fotografa fica mais baixo, para o céu aparecer bastante.','De costas','arms open mountain top photo'],
+  ['Topo','trilha-pedra','Pequena em cima da pedra','Quem fotografa vai bem para trás. Você pequena em cima da pedra, a paisagem enorme em volta.','Paisagem: a foto mais salva','person small on rock landscape'],
+  ['Topo','trilha-ceu','Só você e o céu','Celular baixinho, quase no chão, apontado para cima. Só você e o céu azul.','Momento','mountain top celebration low angle photo'],
+  ['Topo','trilha-foto','Fotografando a vista','Você tirando foto da paisagem, de lado. Quem fotografa fica atrás e pega você e a vista juntas.','Momento','girl photographing mountain view']],
+ esporte:[
+  ['Em movimento','esporte-bike-capacete','Pedalando de capacete','Quem fotografa fica parado na beira da ciclovia e segura o botão quando você passar de frente.','Esporte em ação','woman road cycling photo'],
+  ['Antes','esporte-bike-parada','Parada com a bike','De pé ao lado da bike, num lugar bonito (Aterro, Lagoa). Corpo inteiro, celular na altura da cintura.','Foto vertical','woman with road bike photo'],
+  ['Em movimento','esporte-bike-costas','Pedalando de costas','Quem fotografa fica parado atrás, no meio da ciclovia vazia. A linha do chão leva o olho até você.','De costas','cycling back view road photo'],
+  ['Em movimento','esporte-bike-campo','Bike pela orla','Foto de lado, de longe, com o mar ou a Lagoa no fundo. Você pequena, o lugar grande.','Paisagem: dá respiro','bike ride scenic photo woman'],
+  ['Em movimento','esporte-cordas','As cordas no crossfit','Quem fotografa agacha na frente, segurando o botão. As cordas no ar dão o movimento.','Esporte em ação','battle ropes woman gym photo'],
+  ['Em movimento','esporte-cordas-escuro','Cordas na luz do box','Procure o ponto mais iluminado do box. Quem fotografa fica de lado, longe, pegando o corpo inteiro.','Esporte em ação','crossfit ropes dramatic light'],
+  ['Em movimento','esporte-cordas2','Treino com vista','Se o box tiver janela ou área aberta, use o fundo claro. Corpo inteiro, celular na altura do peito.','Esporte em ação','crossfit outdoor ropes photo'],
+  ['Antes','surf-prancha-cabeca','Prancha na cabeça','Entrando no mar com a prancha na cabeça. Quem fotografa fica na areia, de frente para você.','Foto vertical','surfboard on head girl photo'],
+  ['Em movimento','surf-drone-onda','Na onda, visto de cima','Do alto de uma pedra ou mirante, com zoom. Espere a onda e segure o botão.','Esporte em ação','surfer from above wave photo'],
+  ['Em movimento','surf-remando','Remando para o fundo','Do alto, com zoom: você remando no azul. Ou da areia, de lado, com rajada.','Esporte em ação','surfer paddling from above'],
+  ['De cima','surf-drone-mar','Pontinho no mar','Do mirante, com o celular apontado para baixo e zoom. Você e a prancha bem pequenas.','Paisagem: a foto mais salva','aerial surfer ocean minimal'],
+  ['Em movimento','muay-saco','No saco de pancada','Quem fotografa fica de lado, corpo inteiro, rajada na hora do golpe.','Esporte em ação','muay thai heavy bag woman'],
+  ['Em movimento','muay-soco','O soco de perto','Quem fotografa fica bem perto, atrás do saco. A luva fica desfocada na frente: dá força.','Esporte em ação','boxing punch close up photo'],
+  ['Depois','muay-depois','Cansada e feliz','Abraçada no saco depois do treino, rindo. Bem de perto, rosto e luva.','Retrato: mostra o rosto','tired after boxing training photo'],
+  ['Antes','muay-boxe','Luvas calçadas','Luvas no rosto, olhando para a câmera ou para o lado. Do peito para cima, luz da janela.','Retrato: mostra o rosto','boxing gloves portrait woman'],
+  ['Antes','esporte-volei','Chegando para o vôlei','Bola na mão, chegando na quadra de areia. Celular na altura do peito, sol de lado.','Retrato: mostra o rosto','beach volleyball girl photo'],
+  ['Em movimento','esporte-corrida','Corrida na beira do mar','Quem fotografa fica de lado, uns 10 passos à frente, segurando o botão quando você passar.','Esporte em ação','beach running woman photo'],
+  ['Depois','esporte-corrida-sol','Corrida no pôr do sol','Contra o sol e de longe: você vira silhueta. Perfeito para o fim do treino.','Momento','sunset run beach silhouette']]};
+const uniq=a=>{const s=new Set();return a.filter(x=>!s.has(x[1])&&s.add(x[1]))};
+const P3={praia:{n:'Praia',img:'praia-dois-irmaos',pool:uniq([...K.praia.c,K.surf.c[0],K.surf.c[2],K.surf.c[3],...XP.praia])},
+ trilha:{n:'Trilha',img:'trilha-vista',pool:uniq([...K.trilha.c,K.novo.c[3],...XP.trilha])},
+ esporte:{n:'Esporte',img:'muay-chute',pool:uniq([K.surf.c[1],...K.nat.c,...K.muay.c,K.novo.c[0],K.novo.c[1],K.novo.c[2],...XP.esporte])}};
+const tipFor=f=>/natacao|standup|surf-|boiando|nadando|praia-drone|mar-dois/.test(f)?'Na água, o azul pode exagerar. Se ficar azul demais, tire 5 pontos de Saturação.':/bike-sol|praia-surf|silhueta|reflexo|corrida-sol|contraluz|por-do-sol/.test(f)?'Contra o sol: suba Sombras para +30 para aparecer o rosto, ou deixe virar silhueta de propósito.':/faixa|luva|muay|kettlebell|cordas/.test(f)?'Dentro da academia a luz é amarelada. Baixe a Temperatura (−5 a −10) antes de aplicar o clima.':/trilha/.test(f)?'O verde da mata costuma ficar escuro. Sombras +20 e Vibração +10 ajudam.':'Céu estourado de branco? Realces −30 resolve.';
 let where='',drawn=[],prevImgs=[];
 const shuffle=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
 const edTxt=f=>{const c=CL[cur];if(!c.v.length)return `<b>Sem edição:</b> só endireite o horizonte e corte em 3:4.<br>${tipFor(f)}`;
  return `<b>Clima ${c.n}:</b> no Instagram, filtro ${c.ig} com força em 60 a 70%. No Lightroom: ${c.v.slice(0,3).map(v=>v[0]+' '+v[1]).join(', ')}.<br>${tipFor(f)}`};
 const renderDraw=()=>{if(!drawn.length)return;$('draw').innerHTML=drawn.map((x,i)=>`<article class="dc"><div class="ph f-${cur}"><img src="${im(x[1])}" alt="${x[2]}"><span class="n">Foto ${i+1} · ${x[0]}</span><button type="button" data-raw="${i}">Ver sem edição</button></div><div class="b"><h3>${x[2]}</h3><div class="sec"><b>Como tirar</b>${x[3]}</div><div class="sec"><b>Formato</b>${x[4]}, vertical 3:4</div><div class="ed">${edTxt(x[1])}</div><a class="btn pin" href="${pinU(x[5])}" target="_blank" rel="noopener">Mais exemplos no Pinterest ↗</a></div></article>`).join('')};
-const doDraw=()=>{const pool=P3[where].pool;let pick=shuffle(pool.filter(x=>!prevImgs.includes(x[1])));if(pick.length<3)pick=shuffle(pool);
- const seen=new Set(),kinds=new Set();drawn=[];for(const x of pick){if(kinds.has(x[0])||seen.has(x[1]))continue;kinds.add(x[0]);seen.add(x[1]);drawn.push(x);if(drawn.length===3)break}for(const x of pick){if(drawn.length===3)break;if(!seen.has(x[1])){seen.add(x[1]);drawn.push(x)}}
- prevImgs=drawn.map(x=>x[1]);renderDraw();$('again').hidden=false};
+/* baralho: nenhuma foto volta antes de todas aparecerem; o celular lembra onde parou */
+const deckKey=w=>'malu.deck.'+w;
+const getDeck=w=>{const pool=P3[w].pool,names=store.get(deckKey(w),'');let d=names?names.split(',').map(n=>pool.find(x=>x[1]===n)).filter(Boolean):[];return d};
+let restarted=false;
+const doDraw=()=>{const pool=P3[where].pool;let d=getDeck(where);restarted=false;
+ if(d.length<3){const keep=new Set([...d.map(x=>x[1]),...prevImgs]);d=[...d,...shuffle(pool.filter(x=>!keep.has(x[1])))];restarted=true}
+ const kinds=new Set();drawn=[];for(const x of d){if(kinds.has(x[0]))continue;kinds.add(x[0]);drawn.push(x);if(drawn.length===3)break}
+ for(const x of d){if(drawn.length===3)break;if(!drawn.includes(x))drawn.push(x)}
+ d=d.filter(x=>!drawn.includes(x));store.set(deckKey(where),d.map(x=>x[1]).join(','));
+ prevImgs=drawn.map(x=>x[1]);renderDraw();
+ const left=d.length,a=$('again');a.hidden=false;$('dl').hidden=false;
+ $('dl').textContent=left>=3?`Ainda tem ${left} ideias novas de ${P3[where].n}.`:`Você já viu quase todas as ${pool.length} ideias de ${P3[where].n}! No próximo sorteio elas voltam embaralhadas.`;
+ a.classList.remove('shake');void a.offsetWidth;a.classList.add('shake')};
 $('go3').innerHTML=Object.entries(P3).map(([k,v])=>`<button type="button" data-w="${k}" aria-pressed="false"><img src="${im(v.img)}" alt=""><span>${v.n}</span></button>`).join('');
 $('go3').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;where=b.dataset.w;prevImgs=[];$('go3').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));doDraw()});
 $('again').addEventListener('click',doDraw);
