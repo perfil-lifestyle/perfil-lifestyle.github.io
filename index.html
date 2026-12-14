@@ -152,6 +152,7 @@ a.real[hidden]{display:none}
 .cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,4vw,48px);margin-top:24px}
 .cmp .g{border-radius:14px;overflow:hidden;gap:3px}
 .cmp .t{cursor:default}
+.cmp .ugly{position:absolute;left:4px;right:4px;bottom:8px;font:900 clamp(11px,2.6vw,16px)/1.1 Impact,'Arial Black',sans-serif;color:#ffe600;-webkit-text-stroke:1px #000;text-shadow:2px 2px 0 #000;text-align:center;transform:rotate(-4deg)}
 .cmp h3{display:flex;align-items:center;gap:8px}
 .cmp h3 i{font-style:normal;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:16px}
 .cmp p{font-size:15px;color:var(--soft);margin-top:10px}
@@ -377,8 +378,8 @@ footer{background:#0b1a20;color:#a9bcc0;font-size:14px}
 <section class="band sand" id="proxima">
   <div class="in">
     <h2>Qual vai ser a próxima foto?</h2>
-    <p class="lead">Sem calendário e sem ordem fixa. Toque no tipo da <b>última</b> foto que você postou (pode tocar nas últimas 2 ou 3, da mais antiga para a mais nova). A página sugere a próxima seguindo 3 regras simples de um feed que prende o olho.</p>
-    <div class="rules"><div><b>1. Mude a distância</b>Depois de uma foto de longe, uma de perto. O olho estranha o igual e passa reto.</div><div><b>2. Alterne o ritmo</b>Foto agitada, depois uma calma. É o que faz a pessoa continuar rolando o seu perfil.</div><div><b>3. Rosto de vez em quando</b>O rosto cria conexão, mas não toda hora. Entre um e outro, lugar, detalhe ou você de costas.</div></div>
+    <p class="lead">Sem calendário e sem ordem fixa. Toque no tipo da <b>última</b> foto que você postou (pode tocar nas últimas 2 ou 3, da mais antiga para a mais nova). A página sugere a próxima e explica por quê, com base no que faz alguém parar no seu post e decidir te seguir.</p>
+    <div class="rules"><div><b>1. Mude a distância</b>Quem entra no seu perfil decide em poucos segundos, olhando as primeiras linhas. Fotos na mesma distância parecem uma só. Alternar longe, meio e perto faz cada post ser visto.</div><div><b>2. Alterne o ritmo</b>Ação e depois calma conta uma história e dá vontade de continuar rolando. Só ação cansa; só calma fica parado.</div><div><b>3. Rosto de vez em quando</b>As pessoas seguem gente, e o rosto é o que cria vínculo. Mas rosto em todo post vira perfil de selfie: entre um e outro, lugar, detalhe ou você de costas.</div></div>
     <div class="loop" id="loop"></div>
     <div class="hist" id="hist"></div>
     <div class="ans" id="ans" aria-live="polite"></div>
@@ -387,11 +388,11 @@ footer{background:#0b1a20;color:#a9bcc0;font-size:14px}
 
 <section class="band">
   <div class="in">
-    <h2>Mesmas fotos, perfis diferentes</h2>
-    <p class="lead">As 9 fotos são exatamente as mesmas. Só mudam a ordem e a edição.</p>
+    <h2>Rolo da câmera ou perfil com padrão?</h2>
+    <p class="lead">Quem entra num perfil decide em poucos segundos se vai seguir. Olhe os dois lado a lado e repare qual deles você entende de primeira.</p>
     <div class="cmp">
-      <div><h3><i style="background:#9aa5a8">✕</i>Sem padrão</h3><div class="g" id="bad"></div><p>Tipos iguais juntos e um filtro diferente em cada foto. Parece um rolo de câmera.</p></div>
-      <div><h3><i style="background:var(--mata)">✓</i>Com padrão</h3><div class="g f-our" id="good"></div><p>Os tipos se revezam e a edição é uma só. Parece o perfil de alguém com estilo.</p></div>
+      <div><h3><i style="background:#9aa5a8">✕</i>Sem padrão</h3><div class="g" id="bad"></div><p>Selfie no espelho, prato de comida, frase pronta, foto tremida, um filtro diferente em cada uma e texto em cima. Parece o rolo da câmera: quem visita não entende do que é o perfil e sai sem seguir.</p></div>
+      <div><h3><i style="background:var(--mata)">✓</i>Com padrão</h3><div class="g f-our" id="good"></div><p>Um assunto claro, tipos que se revezam e uma edição só. Num segundo dá para entender quem você é e o que vai ver ali, e é isso que faz alguém seguir.</p></div>
     </div>
   </div>
 </section>
@@ -507,9 +508,18 @@ const grid=[
 const tile=(x,i,btn)=>`<${btn?'button type="button"':'div'} class="t" data-i="${i}"><img src="${im(x[0])}" alt="${T[x[2]].n}" loading="lazy"><span class="dot" style="background:${T[x[2]].c}">${T[x[2]].n}</span><span class="lb">${PIL[x[1]][0]}</span></${btn?'button':'div'}>`;
 $('g').innerHTML=grid.map((x,i)=>tile(x,i,1)).join('');
 $('good').innerHTML=grid.map((x,i)=>tile(x,i,0)).join('');
-const bad=[1,5,6,2,4,8,0,7,3];
-const badF=['grayscale(1)','saturate(2)','sepia(.7)','hue-rotate(35deg) saturate(1.4)','contrast(1.6) brightness(.85)','none','brightness(1.3) saturate(.5)','sepia(.3) hue-rotate(-30deg)','saturate(1.8) contrast(1.3)'];
-$('bad').innerHTML=bad.map((k,j)=>tile(grid[k],k,0).replace('<img ',`<img style="filter:${badF[j]}" `)).join('');
+/* sem padrão: fotos de tudo, cada uma com um defeito diferente */
+const badP=[
+ ['ruim-selfie-espelho','saturate(2.2) contrast(1.2)','transform:rotate(-7deg) scale(1.25)',''],
+ ['ruim-prato','brightness(1.45) contrast(1.5) saturate(1.3)','',''],
+ ['ruim-frase','hue-rotate(160deg) saturate(1.8)','border:10px solid #fff;box-sizing:border-box',''],
+ ['ruim-borrada','blur(3px) saturate(1.6)','','sextouuu 🍻🍻'],
+ ['ruim-cachorro','sepia(.85) contrast(.8)','object-position:0 85%','meu bebê 🐶❤️❤️'],
+ ['ruim-carro','grayscale(1) contrast(1.4)','transform:rotate(5deg) scale(1.2)',''],
+ ['ruim-quarto','brightness(.5) sepia(.5) saturate(2)','',''],
+ ['ruim-show','brightness(.7) contrast(1.8) saturate(2.5)','','MELHOR SHOW DA VIDA!!!'],
+ ['ruim-bolo','saturate(2.8) hue-rotate(-25deg)','object-position:50% 100%;transform:scale(1.5)','parabéns pra mim 🎂🎉']];
+$('bad').innerHTML=badP.map(x=>`<div class="t"><img src="${im(x[0])}" alt="" loading="lazy" style="filter:${x[1]};${x[2]}">${x[3]?`<span class="ugly">${x[3]}</span>`:''}</div>`).join('');
 
 /* post view */
 $('g').addEventListener('click',e=>{const b=e.target.closest('.t');if(!b)return;const x=grid[b.dataset.i],t=T[x[2]];
@@ -521,18 +531,19 @@ $('pvx').addEventListener('click',()=>{$('pv').hidden=true});
 /* proxima: sugestão variada, com regras de feed */
 const A={pais:{d:0,e:0,f:0,p:0},acao:{d:1,e:2,f:0,p:1},det:{d:2,e:0,f:0,p:0},cost:{d:1,e:0,f:0,p:1},ret:{d:2,e:1,f:1,p:1},mom:{d:1,e:1,f:0,p:1}};
 const DN=['de longe','de meia distância','de perto'];
+const WHY={"pais": {"acao": "Depois de mostrar o lugar, mostre você vivendo ele. A paisagem chama atenção, mas é a ação que faz a pessoa entender quem você é e decidir seguir: o lugar vira cenário da sua história, e não um cartão-postal.", "det": "Do plano aberto para um detalhe bem de perto: essa troca de escala é o que faz quem está rolando parar o dedo. Lado a lado no perfil, as duas criam contraste e deixam a linha com cara de revista.", "cost": "Você de costas, olhando um lugar como o da última foto: quem vê se coloca no seu lugar. É o tipo de imagem que mais desperta o “quero ir aí”, e isso vira foto salva e enviada para amigos.", "ret": "A última mostrou só o lugar; agora é a vez do seu rosto. Depois de uma foto sem ninguém, o retrato traz a pessoa de volta, e é pelo rosto que alguém decide se quer acompanhar você.", "mom": "Depois da vista ampla, um momento seu: o coco, a mochila, a prancha. Isso transforma o lugar em experiência vivida e dá a quem te segue um motivo para comentar (“onde é isso?”)."}, "acao": {"pais": "Depois de uma foto cheia de movimento, a paisagem dá respiro. Feed só de ação cansa; alternar com calma faz a pessoa continuar rolando o seu perfil em vez de sair.", "det": "Da ação para um detalhe do mesmo universo (luva, touca, prancha): o detalhe mostra o bastidor e prova que o esporte é rotina, não foto de um dia só. Isso passa verdade, e verdade é o que faz alguém voltar.", "cost": "Depois do esforço, a contemplação. Ação e depois você de costas contam uma pequena história (treinou, agora curte), e quem acompanha sente que está vivendo o dia com você.", "ret": "Quem viu você em ação agora quer ver quem está por trás. Um retrato logo depois do esporte humaniza: o “cansada e feliz” costuma render mais comentário do que a foto do movimento.", "mom": "Depois da ação, o antes ou o depois dela. Esse “entre um treino e outro” faz o perfil parecer vida real e não vitrine, e é o tipo de post com que as pessoas mais se identificam."}, "det": {"pais": "Do detalhe bem de perto para o plano aberto: a mudança de escala é imediata e faz o olho parar. A paisagem ainda dá contexto ao detalhe anterior: quem vê entende onde você estava.", "acao": "O detalhe criou clima; agora entra a energia. Depois de uma foto parada, uma de movimento quebra o ritmo do feed, e quebrar o ritmo é o que segura a atenção.", "cost": "Depois de um objeto de perto, você aparece inteira, de costas, dentro da cena. A pessoa sai do “o quê” para o “onde” e se imagina ali.", "ret": "Detalhe e retrato são fotos de perto, mas falam de coisas diferentes: uma mostra o seu mundo, a outra mostra você. Depois de um objeto, um rosto cria vínculo.", "mom": "Do objeto sozinho para o objeto na sua mão: o mesmo assunto ganha uma pessoa. É uma continuação suave, que mantém o clima do post anterior sem repetir a foto."}, "cost": {"pais": "Você de costas já levou o olho para o lugar; agora ele pode aparecer sozinho e grande. Para quem chega no perfil, essa dupla deixa claro, num segundo, qual é o seu universo.", "acao": "Depois de uma foto contemplativa, um pouco de movimento acorda o feed. Alternar calma e energia é o que faz a pessoa continuar rolando em vez de sair do perfil.", "det": "Você estava de corpo inteiro na cena; agora, um detalhe bem de perto. Mudar a distância de um post para o outro é o que impede o feed de parecer a mesma foto repetida.", "ret": "A última mostrava você sem o rosto; esta mostra. Revelar o rosto depois de uma foto de costas cria curiosidade e proximidade: as pessoas seguem gente, não só lugares.", "mom": "Depois de olhar a paisagem, um momento de perto: o lanche, o livro, a prancha. A foto tira quem te segue do cenário e coloca no seu dia a dia."}, "ret": {"pais": "Depois do seu rosto, um respiro sem ninguém. Rosto em sequência deixa o perfil com cara de selfie; a paisagem equilibra e mostra o seu lugar.", "acao": "A última criou conexão pelo rosto; agora mostre o que você faz. Rosto gera proximidade, ação gera admiração: as duas juntas são o motivo de alguém te seguir.", "det": "Retrato e detalhe são fotos de perto, mas um mostra quem você é e o outro, o seu mundo. Depois de um rosto, um objeto mantém a proximidade sem repetir você.", "cost": "Depois do retrato, você continua na foto, mas de costas e dentro da cena. Você segue presente sem repetir o rosto, e o foco volta para o lugar.", "mom": "Você continua na foto, agora pelas mãos e pelo que está vivendo. Mantém a sua presença sem repetir o rosto e dá a quem te segue algo para comentar."}, "mom": {"pais": "Do detalhe do seu dia para o lugar inteiro. A mudança de distância faz o olho parar, e a paisagem dá contexto ao momento anterior.", "acao": "Depois de um momento tranquilo, a energia do esporte. Essa troca de ritmo é o que faz quem visita o perfil continuar rolando.", "det": "Do momento para o detalhe puro, sem mãos nem pessoa: a foto fica mais limpa e funciona como pausa entre os posts em que você aparece.", "cost": "Do “o que estou fazendo” para o “onde estou”. Você de costas, olhando a vista, abre a cena e faz quem vê se imaginar ali.", "ret": "Depois das mãos, o rosto. Quem acompanhou o seu momento agora vê quem está vivendo ele, e é isso que transforma quem visita em quem segue."}};
 let hist=(store.get('malu.hist','')||'').split(',').filter(k=>A[k]).slice(-3),sug=null,alts=[];
-const score=k=>{const L=hist[hist.length-1];if(!L)return{w:1,r:'Comece com o que você mais gosta: depois a página vai variando.'};
- const a=A[k],l=A[L];let w=1,r=[];
+const score=k=>{const L=hist[hist.length-1];if(!L)return{w:1,r:'Comece pelo tipo de foto que você mais gosta de tirar. A partir dela, a página vai sugerindo a próxima para o perfil ficar variado.'};
+ const a=A[k],l=A[L];let w=1,ctx='';
  if(k===L)return{w:0};
  if(hist.includes(k)){w*=.3}
- if(a.d!==l.d){w+=1.4;r.push(`A última foi ${DN[l.d]}; essa é ${DN[a.d]}. Mudar a distância faz o olho parar.`)}
- if(Math.abs(a.e-l.e)>=1){w+=.9;r.push(a.e<l.e?'Depois de uma foto agitada, uma calma dá respiro e a pessoa continua rolando.':'Depois de uma foto calma, um pouco de movimento acorda o feed.')}
+ if(a.d!==l.d){w+=1.4}
+ if(Math.abs(a.e-l.e)>=1){w+=.9}
  if(a.f&&hist.some(h=>A[h].f)){w*=.35}
- if(a.f&&!hist.some(h=>A[h].f)&&hist.length>=2){w+=1.3;r.unshift('Faz um tempo que seu rosto não aparece. Um retrato agora cria conexão com quem te segue.')}
- if(a.p&&hist.slice(-2).every(h=>!A[h].p)&&hist.length>=2){w+=1;r.unshift('As últimas não tinham você. Hora de aparecer de novo.')}
- if(!a.p&&hist.slice(-2).every(h=>A[h].p)&&hist.length>=2){w+=.8;r.unshift('Você apareceu nas últimas. Uma foto sem você deixa o perfil leve e menos repetitivo.')}
- return{w,r:r[0]||'Combina com as últimas e mantém o grid variado.'}};
+ if(a.f&&!hist.some(h=>A[h].f)&&hist.length>=2){w+=1.3;ctx='Seu rosto não aparece há algumas postagens. Quem chega agora no perfil precisa ver quem está por trás das fotos.'}
+ else if(a.p&&hist.slice(-2).every(h=>!A[h].p)&&hist.length>=2){w+=1;ctx='As duas últimas não tinham você. Perfil pessoal sem a pessoa vira página de paisagem, e as pessoas seguem gente.'}
+ else if(!a.p&&hist.slice(-2).every(h=>A[h].p)&&hist.length>=2){w+=.8;ctx='Você apareceu nas duas últimas. Uma foto sem você agora dá respiro e evita a sensação de perfil “eu, eu, eu”.'}
+ return{w,r:WHY[L][k],ctx}};
 const pickW=(ks)=>{const sc=ks.map(k=>[k,score(k)]).filter(x=>x[1].w>0);let t=sc.reduce((a,x)=>a+x[1].w,0),r=Math.random()*t;for(const x of sc){r-=x[1].w;if(r<=0)return x[0]}return sc[sc.length-1][0]};
 const suggest=()=>{const pool=order.slice();sug=pickW(pool);const rest=pool.filter(k=>k!==sug);alts=[];for(let i=0;i<2;i++){const k=pickW(rest.filter(x=>!alts.includes(x)));if(k)alts.push(k)}};
 const drawLoop=()=>{const L=hist[hist.length-1];
@@ -541,7 +552,7 @@ const drawLoop=()=>{const L=hist[hist.length-1];
  $('hist').innerHTML=hist.length?`<span>Como fica a primeira linha do seu perfil:</span><div class="row">${row.map(([k,n])=>`<figure class="${n?'new':''}"><img src="${im(T[k].img)}" alt=""><figcaption>${n?'nova':T[k].n}</figcaption></figure>`).join('')}</div><button type="button" id="clr">Começar de novo</button>`:'';
  if(!sug){$('ans').innerHTML=`<div style="grid-column:1/-1"><div class="tg">Toque acima no tipo da sua última foto</div><p>Ainda não postou nada? Toque em qualquer uma para começar.</p></div>`;return}
  const t=T[sug],sc=score(sug);
- $('ans').innerHTML=`<img src="${im(t.img)}" alt=""><div><div class="tg">Próxima sugestão</div><h3 style="color:#fff">${t.n}</h3><p>${sc.r}</p><p style="font-size:15px">${t.s[0]}</p><div class="alt"><span style="font-size:14px;color:#cfe8ee;align-self:center">Também combina:</span>${alts.map(k=>`<button type="button" data-alt="${k}">${T[k].n}</button>`).join('')}</div><div class="acts"><button type="button" class="ok" id="posted">Postei essa ✓</button><button type="button" class="re" id="reroll">🎲 Outra sugestão</button><a class="btn pin" href="${pinU(t.q)}" target="_blank" rel="noopener">Exemplos no Pinterest ↗</a></div></div>`};
+ $('ans').innerHTML=`<img src="${im(t.img)}" alt=""><div><div class="tg">Próxima sugestão</div><h3 style="color:#fff">${t.n}</h3>${sc.ctx?`<p><b style="color:#fff">${sc.ctx}</b></p>`:''}<p>${sc.r}</p><p style="font-size:15px">${t.s[0]}</p><div class="alt"><span style="font-size:14px;color:#cfe8ee;align-self:center">Também combina:</span>${alts.map(k=>`<button type="button" data-alt="${k}">${T[k].n}</button>`).join('')}</div><div class="acts"><button type="button" class="ok" id="posted">Postei essa ✓</button><button type="button" class="re" id="reroll">🎲 Outra sugestão</button><a class="btn pin" href="${pinU(t.q)}" target="_blank" rel="noopener">Exemplos no Pinterest ↗</a></div></div>`};
 const push=k=>{hist=[...hist,k].slice(-3);store.set('malu.hist',hist.join(','));suggest();drawLoop()};
 $('loop').addEventListener('click',e=>{const b=e.target.closest('button');if(b)push(b.dataset.k)});
 $('hist').addEventListener('click',e=>{if(e.target.id==='clr'){hist=[];sug=null;store.set('malu.hist','');drawLoop()}});
