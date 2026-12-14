@@ -305,6 +305,17 @@ a.real[hidden]{display:none}
 .tip p{font-size:16px;margin:0}
 footer{background:#0b1a20;color:#a9bcc0;font-size:14px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* parabéns no fim da rolagem */
+.fim{position:fixed;inset:0;z-index:50;display:grid;place-items:center;pointer-events:none;opacity:0;transition:opacity .4s}
+.fim.on{opacity:1;pointer-events:auto}
+.fim canvas{position:absolute;inset:0;width:100%;height:100%}
+.fim .msg{position:relative;text-align:center;background:var(--mar);color:#fff;padding:28px 40px;border-radius:24px;box-shadow:0 20px 60px rgba(0,0,0,.3);transform:scale(.6) rotate(-4deg);opacity:0}
+.fim.on .msg{animation:fimPop .7s cubic-bezier(.2,1.6,.4,1) forwards}
+.fim .msg b{display:block;font:800 clamp(44px,9vw,88px)/1 Archivo,sans-serif;color:var(--sol);letter-spacing:-.02em}
+.fim .msg span{display:block;margin-top:10px;color:#cfe8ee;font-size:18px}
+@keyframes fimPop{to{transform:scale(1) rotate(0);opacity:1}}
+@media(prefers-reduced-motion:reduce){.fim.on .msg{animation:none;transform:none;opacity:1}}
 </style>
 </head>
 <body>
@@ -472,6 +483,8 @@ footer{background:#0b1a20;color:#a9bcc0;font-size:14px}
 <footer class="band">
   <div class="in">Fotos ilustrativas do banco gratuito Pexels, só para mostrar a ideia. No seu perfil de verdade entram as suas fotos. O nome “malu” no celular é só exemplo e não aponta para nenhum perfil.</div>
 </footer>
+
+<div class="fim" id="fim" role="status" aria-live="polite"><canvas id="fimc" aria-hidden="true"></canvas><div class="msg"><b>Parabéns!</b><span>Você chegou ao fim do guia. Agora é sair e fotografar.</span></div></div>
 
 <script>
 const store={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
@@ -869,6 +882,30 @@ $('calc').addEventListener('click',async()=>{const R=$('res');
  const bar=(n,v,mx)=>`<div>${n}: ${fmt(v)} de ${mx}<i><b style="width:${v/mx*100}%"></b></i></div>`;
  R.hidden=false;R.innerHTML=`<div><div class="score">${fmt(tot)}<small>/10</small></div><h3>${h}</h3><p style="color:#cfe8ee;margin:0">${m}</p></div><div><div class="bars">${bar('Cor e edição',cor,3)}${bar('Luz',luz,1)}${bar('Variedade de tipos',vari,3)}${bar('Perfil (foto, bio, destaques)',perf,3)}</div><h3 style="font-size:18px;margin-top:14px">Dicas</h3><ul>${tips.map(t=>`<li>${t}</li>`).join('')}</ul></div>`;
  R.scrollIntoView({behavior:'smooth',block:'nearest'})});
+}
+
+/* parabéns ao chegar no fim */
+{
+const box=document.getElementById('fim'),cv=document.getElementById('fimc');let done=false,t;
+const close=()=>{box.classList.remove('on')};
+box.addEventListener('click',close);
+addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+function confete(){
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const x=cv.getContext('2d'),d=devicePixelRatio||1,W=cv.width=innerWidth*d,H=cv.height=innerHeight*d;
+ const cores=['#ff5a36','#2a8aa6','#2e6b4a','#f3e9d8','#e98a5f','#ffd166'];
+ const ps=Array.from({length:160},()=>({x:W/2+(Math.random()-.5)*W*.3,y:H*.55,vx:(Math.random()-.5)*18*d,vy:-(Math.random()*16+8)*d,r:Math.random()*Math.PI,vr:(Math.random()-.5)*.3,w:(6+Math.random()*6)*d,h:(10+Math.random()*8)*d,c:cores[Math.random()*cores.length|0]}));
+ const t0=performance.now();
+ (function f(now){x.clearRect(0,0,W,H);
+  for(const p of ps){p.vy+=.45*d;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.w/2,-p.h/2,p.w,p.h*Math.abs(Math.cos(p.r*2)));x.restore()}
+  if(now-t0<4000&&box.classList.contains('on'))requestAnimationFrame(f);else x.clearRect(0,0,W,H)})(t0);
+}
+function check(){
+ if(done)return;
+ if(innerHeight+scrollY>=document.documentElement.scrollHeight-8&&scrollY>200){
+  done=true;box.classList.add('on');confete();clearTimeout(t);t=setTimeout(close,4500)}
+}
+addEventListener('scroll',check,{passive:true});
 }
 </script>
 </body>
