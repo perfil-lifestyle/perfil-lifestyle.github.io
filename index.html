@@ -182,6 +182,8 @@ a.real[hidden]{display:none}
 .dc .ed b{color:#132126}
 .dc a.pin{align-self:flex-start;min-height:40px;font-size:14px;margin-top:auto}
 .againw{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:26px}
+.rowwhy{margin:20px 0 0;background:rgba(0,0,0,.14);border-radius:14px;padding:10px 14px;font-size:15.5px}
+.rowwhy a{color:#fff}
 .again{background:#fff!important;color:var(--sol)!important;border:0!important;font:800 clamp(18px,2.2vw,22px) Archivo,sans-serif;min-height:58px;padding:0 28px;border-radius:99px;box-shadow:0 10px 0 rgba(0,0,0,.18),0 18px 40px rgba(0,0,0,.25);gap:12px;transition:transform .15s,box-shadow .15s}
 .again:hover{transform:translateY(-2px)}.again:active{transform:translateY(6px);box-shadow:0 4px 0 rgba(0,0,0,.18),0 8px 20px rgba(0,0,0,.2)}
 .again .dice{font-size:1.3em;display:inline-block}
@@ -354,7 +356,7 @@ footer{background:#0b1a20;color:#a9bcc0;font-size:14px}
     <p class="lead">Toque onde você está indo. A página sorteia 3 fotos para você tirar hoje, com o jeito de tirar, o formato e a edição.</p>
     <div class="go3" id="go3"></div>
     <div class="cl3"><span>Edição com o clima:</span><div class="row" id="clima3"></div></div>
-    <div class="draw" id="draw" aria-live="polite"></div>
+    <p class="rowwhy" id="rowwhy" hidden></p><div class="draw" id="draw" aria-live="polite"></div>
     <div class="againw"><button type="button" class="again" id="again" hidden><span class="dice" aria-hidden="true">🎲</span>Sortear outras 3 fotos</button></div>
   </div>
 </section>
@@ -679,24 +681,33 @@ const XP={praia:[
   ['Em movimento','esporte-corrida','Corrida na beira do mar','Quem fotografa fica de lado, uns 10 passos à frente, segurando o botão quando você passar.','Esporte em ação','beach running woman photo'],
   ['Depois','esporte-corrida-sol','Corrida no pôr do sol','Contra o sol e de longe: você vira silhueta. Perfeito para o fim do treino.','Momento','sunset run beach silhouette']]};
 const uniq=a=>{const s=new Set();return a.filter(x=>!s.has(x[1])&&s.add(x[1]))};
-const P3={praia:{n:'Praia',img:'praia-dois-irmaos',pool:uniq([...K.praia.c,K.surf.c[0],K.surf.c[2],K.surf.c[3],...XP.praia])},
+const ALLI=[...Object.values(K).flatMap(k=>k.c),...XP.praia,...XP.trilha,...XP.esporte],nmI=(...ns)=>ns.map(n=>ALLI.find(x=>x[1]===n)).filter(Boolean);
+const P3={praia:{n:'Praia',img:'praia-dois-irmaos',pool:uniq([...K.praia.c,K.surf.c[0],K.surf.c[2],K.surf.c[3],...XP.praia,...nmI('surf-onda','surf-remando','surf-drone-onda','esporte-corrida','esporte-volei')])},
  trilha:{n:'Trilha',img:'trilha-vista',pool:uniq([...K.trilha.c,K.novo.c[3],...XP.trilha])},
- esporte:{n:'Esporte',img:'muay-chute',pool:uniq([K.surf.c[1],...K.nat.c,...K.muay.c,K.novo.c[0],K.novo.c[1],K.novo.c[2],...XP.esporte])}};
+ esporte:{n:'Esporte',img:'muay-chute',pool:uniq([K.surf.c[1],...K.nat.c,...K.muay.c,K.novo.c[0],K.novo.c[1],K.novo.c[2],...XP.esporte,...nmI('praia-surf','praia-prancha2')])}};
 const tipFor=f=>/natacao|standup|surf-|boiando|nadando|praia-drone|mar-dois/.test(f)?'Na água, o azul pode exagerar. Se ficar azul demais, tire 5 pontos de Saturação.':/bike-sol|praia-surf|silhueta|reflexo|corrida-sol|contraluz|por-do-sol/.test(f)?'Contra o sol: suba Sombras para +30 para aparecer o rosto, ou deixe virar silhueta de propósito.':/faixa|luva|muay|kettlebell|cordas/.test(f)?'Dentro da academia a luz é amarelada. Baixe a Temperatura (−5 a −10) antes de aplicar o clima.':/trilha/.test(f)?'O verde da mata costuma ficar escuro. Sombras +20 e Vibração +10 ajudam.':'Céu estourado de branco? Realces −30 resolve.';
 let where='',drawn=[],prevImgs=[];
 const shuffle=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
 const edTxt=f=>{const c=CL[cur];if(!c.v.length)return `<b>Sem edição:</b> só endireite o horizonte e corte em 3:4.<br>${tipFor(f)}`;
  return `<b>Clima ${c.n}:</b> no Instagram, filtro ${c.ig} com força em 60 a 70%. No Lightroom: ${c.v.slice(0,3).map(v=>v[0]+' '+v[1]).join(', ')}.<br>${tipFor(f)}`};
-const renderDraw=()=>{if(!drawn.length)return;$('draw').innerHTML=drawn.map((x,i)=>`<article class="dc"><div class="ph f-${cur}"><img src="${im(x[1])}" alt="${x[2]}"><span class="n">Foto ${i+1} · ${x[0]}</span><button type="button" data-raw="${i}">Ver sem edição</button></div><div class="b"><h3>${x[2]}</h3><div class="sec"><b>Como tirar</b>${x[3]}</div><div class="sec"><b>Formato</b>${x[4]}, vertical 3:4</div><div class="ed">${edTxt(x[1])}</div><a class="btn pin" href="${pinU(x[5])}" target="_blank" rel="noopener">Mais exemplos no Pinterest ↗</a></div></article>`).join('')};
-/* baralho: nenhuma foto volta antes de todas aparecerem; o celular lembra onde parou */
-const deckKey=w=>'malu.deck.'+w;
-const getDeck=w=>{const pool=P3[w].pool,names=store.get(deckKey(w),'');let d=names?names.split(',').map(n=>pool.find(x=>x[1]===n)).filter(Boolean):[];return d};
-let restarted=false;
-const doDraw=()=>{const pool=P3[where].pool;let d=getDeck(where);restarted=false;
- if(d.length<3){const keep=new Set([...d.map(x=>x[1]),...prevImgs]);d=[...d,...shuffle(pool.filter(x=>!keep.has(x[1])))];restarted=true}
- const kinds=new Set();drawn=[];for(const x of d){if(kinds.has(x[0]))continue;kinds.add(x[0]);drawn.push(x);if(drawn.length===3)break}
- for(const x of d){if(drawn.length===3)break;if(!drawn.includes(x))drawn.push(x)}
- d=d.filter(x=>!drawn.includes(x));store.set(deckKey(where),d.map(x=>x[1]).join(','));
+const renderDraw=()=>{if(!drawn.length)return;$('rowwhy').hidden=false;$('rowwhy').innerHTML=`<b>Por que essas 3?</b> ${rowWhy} <span>Cada uma é de um dos <a href="#tipos">6 tipos de foto</a>.</span>`;$('draw').innerHTML=drawn.map((x,i)=>`<article class="dc"><div class="ph f-${cur}"><img src="${im(x[1])}" alt="${x[2]}"><span class="n" style="background:${T[TY[x[1]]].c}">Foto ${i+1} · ${T[TY[x[1]]].n}</span><button type="button" data-raw="${i}">Ver sem edição</button></div><div class="b"><h3>${x[2]}</h3><div class="sec"><b>Como tirar</b>${x[3]}</div><div class="sec"><b>Formato</b>${x[4]}, vertical 3:4</div><div class="ed">${edTxt(x[1])}</div><a class="btn pin" href="${pinU(x[5])}" target="_blank" rel="noopener">Mais exemplos no Pinterest ↗</a></div></article>`).join('')};
+const TY={};'praia-dois-irmaos praia-lendo-longe praia-nadando-cima praia-drone praia-reflexo natacao-piscina standup trilha-vista trilha-floresta trilha-penhasco trilha-mirante-mar trilha-mirante trilha-por-do-sol trilha-pedra esporte-bike-campo surf-drone-mar'.split(' ').forEach(n=>TY[n]='pais');'surf-onda natacao-bracada muay-chute esporte-bike-sol praia-yoga esporte-bike-capacete esporte-cordas esporte-cordas-escuro esporte-cordas2 surf-drone-onda surf-remando muay-saco muay-soco esporte-corrida'.split(' ').forEach(n=>TY[n]='acao');'pes-areia2 natacao-raia esporte-faixa esporte-luva pes-areia trilha-tenis esporte-kettlebell praia-canga praia-chapeu trilha-botas trilha-bota'.split(' ').forEach(n=>TY[n]='det');'praia-prancha2 praia-surf trilha-caminho trilha-cachoeira praia-yoga-silhueta praia-silhueta trilha-grupo-mata trilha-mata trilha-pedra-mar trilha-rocha-mar trilha-azul trilha-morro trilha-duas trilha-neblina trilha-mochila trilha-bracos esporte-bike-costas'.split(' ').forEach(n=>TY[n]='cost');'natacao-borda retrato praia-mar-dois-irmaos praia-meditacao praia-volei-areia trilha-cachoeira-rosto trilha-sorriso trilha-descanso muay-depois muay-boxe esporte-volei'.split(' ').forEach(n=>TY[n]='ret');'praia-coco praia-lendo praia-lendo-pedra praia-espreguicadeira praia-contraluz praia-boiando praia-meditacao2 praia-onda-pedra praia-corrida trilha-cachoeira2 trilha-rio trilha-folhas trilha-vento trilha-grupo-morro trilha-amigas trilha-ceu trilha-foto esporte-corrida-sol esporte-bike-parada surf-prancha-cabeca muay-chute2'.split(' ').forEach(n=>TY[n]='mom');
+/* sorteio pelos 6 tipos: 3 tipos diferentes por vez, de distâncias diferentes, no máximo 1 rosto; nada repete até ver tudo */
+const seenKey=w=>'malu.seen.'+w;
+const combos=(a,k)=>k===0?[[]]:a.flatMap((x,i)=>combos(a.slice(i+1),k-1).map(c=>[x,...c]));
+let rowWhy='';
+const doDraw=()=>{const pool=P3[where].pool;let seen=new Set((store.get(seenKey(where),'')||'').split(',').filter(Boolean));
+ const byT=k=>pool.filter(x=>TY[x[1]]===k);
+ const unseen=k=>byT(k).filter(x=>!seen.has(x[1])&&!prevImgs.includes(x[1]));
+ let types=order.filter(k=>byT(k).length);
+ if(types.filter(k=>unseen(k).length).length<3){seen=new Set();}
+ const opts=combos(types,3).filter(c=>c.every(k=>unseen(k).length)).map(c=>{const ds=new Set(c.map(k=>A[k].d)).size;const u=c.filter(k=>unseen(k).length).length;return[c,(ds===3?4:ds===2?1:.2)*(u===3?3:u===2?.5:.05)*c.reduce((a,k)=>a*(1+Math.min(unseen(k).length,6)/6),1)]});
+ let t=opts.reduce((a,x)=>a+x[1],0),r=Math.random()*t,pick=opts[0][0];for(const o of opts){r-=o[1];if(r<=0){pick=o[0];break}}
+ pick.sort((a,b)=>A[a].d-A[b].d);
+ drawn=pick.map(k=>{const u=unseen(k),c=u.length?u:byT(k).filter(x=>!prevImgs.includes(x[1]));const x=shuffle(c.length?c:byT(k))[0];seen.add(x[1]);return x});
+ store.set(seenKey(where),[...seen].join(','));
+ const ds=pick.map(k=>A[k].d);
+ rowWhy=new Set(ds).size===3?'Uma de longe, uma de meia distância e uma de perto: juntas, formam uma linha bonita no seu perfil.':'Três tipos diferentes de foto: postadas em sequência, o seu perfil não fica repetitivo.';
  prevImgs=drawn.map(x=>x[1]);renderDraw();
  const a=$('again');a.hidden=false;
  a.classList.remove('shake');void a.offsetWidth;a.classList.add('shake')};
