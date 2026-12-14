@@ -742,7 +742,7 @@ const XP={praia:[
   ['Em movimento','muay-soco','O soco de perto','Quem fotografa fica bem perto, atrás do saco. A luva fica desfocada na frente: dá força.','Esporte em ação','boxing punch close up photo'],
   ['Depois','muay-depois','Cansada e feliz','Abraçada no saco depois do treino, rindo. Bem de perto, rosto e luva.','Retrato: mostra o rosto','tired after boxing training photo'],
   ['Antes','muay-boxe','Luvas calçadas','Luvas no rosto, olhando para a câmera ou para o lado. Do peito para cima, luz da janela.','Retrato: mostra o rosto','boxing gloves portrait woman'],
-  ['Antes','esporte-volei','Chegando para o vôlei','Bola na mão, chegando na quadra de areia. Celular na altura do peito, sol de lado.','Retrato: mostra o rosto','beach volleyball girl photo'],
+  ['Antes','esporte-volei','Chegando para o futevôlei','Bola na mão, chegando na quadra de areia. Celular na altura do peito, sol de lado.','Retrato: mostra o rosto','futevolei feminino foto'],
   ['Em movimento','esporte-corrida','Corrida na beira do mar','Quem fotografa fica de lado, uns 10 passos à frente, segurando o botão quando você passar.','Esporte em ação','beach running woman photo'],
   ['Depois','esporte-corrida-sol','Corrida no pôr do sol','Contra o sol e de longe: você vira silhueta. Perfeito para o fim do treino.','Momento','sunset run beach silhouette'],
   ['Depois','esporte-alongamento','Alongando na pista','Depois da corrida, alongue a perna na pista. Quem fotografa fica de lado, corpo inteiro, com as faixas no chão.','Momento','woman stretching running track'],
@@ -768,7 +768,13 @@ const uniq=a=>{const s=new Set();return a.filter(x=>!s.has(x[1])&&s.add(x[1]))};
 const ALLI=[...Object.values(K).flatMap(k=>k.c),...XP.praia,...XP.trilha,...XP.esporte],nmI=(...ns)=>ns.map(n=>ALLI.find(x=>x[1]===n)).filter(Boolean);
 const P3={praia:{n:'Praia',img:'praia-dois-irmaos',pool:uniq([...K.praia.c,K.surf.c[0],K.surf.c[2],K.surf.c[3],...XP.praia,...nmI('surf-onda','surf-remando','surf-drone-onda','esporte-corrida','esporte-volei')])},
  trilha:{n:'Trilha',img:'trilha-vista',pool:uniq([...K.trilha.c,K.novo.c[3],...XP.trilha])},
- esporte:{n:'Esporte',img:'muay-chute',pool:uniq([K.surf.c[1],...K.nat.c,...K.muay.c,K.novo.c[0],K.novo.c[1],K.novo.c[2],...XP.esporte,...nmI('praia-surf','praia-prancha2')])}};
+ /* só os esportes dela: surf, natação, muay thai, corrida e futevôlei */
+ esporte:{n:'Esporte',img:'muay-chute',pool:uniq([...K.surf.c,...K.nat.c,...K.muay.c,...nmI(
+  'surf-prancha-cabeca','surf-drone-onda','surf-remando','surf-drone-mar','praia-parafina','praia-mergulho',
+  'esporte-largada','esporte-oculos-natacao',
+  'muay-saco','muay-soco','muay-depois','muay-boxe',
+  'esporte-corrida','esporte-corrida-sol','esporte-alongamento','esporte-cadarco','praia-correndo-longe',
+  'esporte-volei','praia-volei-areia','esporte-vitamina')])}};
 const tipFor=f=>/natacao|standup|surf-|boiando|nadando|praia-drone|mar-dois/.test(f)?'Na água, o azul pode exagerar. Se ficar azul demais, tire 5 pontos de Saturação.':/bike-sol|praia-surf|silhueta|reflexo|corrida-sol|contraluz|por-do-sol/.test(f)?'Contra o sol: suba Sombras para +30 para aparecer o rosto, ou deixe virar silhueta de propósito.':/faixa|luva|muay|kettlebell|cordas|pilates|escalada|pular-corda|vitamina/.test(f)?'Dentro da academia a luz é amarelada. Baixe a Temperatura (−5 a −10) antes de aplicar o clima.':/trilha/.test(f)?'O verde da mata costuma ficar escuro. Sombras +20 e Vibração +10 ajudam.':'Céu estourado de branco? Realces −30 resolve.';
 let where='',drawn=[],prevImgs=[];
 const shuffle=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
