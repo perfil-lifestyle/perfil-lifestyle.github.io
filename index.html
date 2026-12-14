@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perfil da Malu</title>
+<meta name="claude:search" content="Guia visual e interativo para montar um perfil pessoal de Instagram sobre praia, trilhas e esporte. Mostra o perfil num celular com fotos, ensina a tirar cada tipo de foto, sugere a próxima foto a postar, compara climas de edição com um antes e depois arrastável e leva a ideias no Pinterest.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1a20);--ink:light-dark(#132126,#eef3f2);--soft:light-dark(#56666c,#a9bcc0);--line:light-dark(#e3e7e8,#24404a);--areia:light-dark(#f3e9d8,#16282e);
+--mar:#0c4a5e;--mar2:#2a8aa6;--mata:#2e6b4a;--sol:#ff5a36;--pin:#e60023}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,"DM Sans",sans-serif;line-height:1.05;margin:0 0 .35em}
+h1{font-size:clamp(40px,7vw,64px);font-weight:800}
+h2{font-size:clamp(30px,4.5vw,46px);font-weight:800}
+h3{font-size:20px;line-height:1.2}
+p{margin:0 0 1em;max-width:62ch}
+img{max-width:100%;display:block}
+.band{padding-block:clamp(40px,6vw,80px);padding-inline:max(5vw,16px)}
+.in{max-width:1180px;margin:0 auto}
+.lead{font-size:clamp(18px,1.8vw,21px);color:var(--soft)}
+.note{font-size:14px;color:var(--soft)}
+.sand{background:var(--areia)}
+button,a.btn{font:500 16px "DM Sans",sans-serif;min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+a.pin{background:var(--pin);border-color:var(--pin);color:#fff;font-weight:700}
+:focus-visible{outline:3px solid var(--sol);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+nav.scroll{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg);white-space:nowrap}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-size:15px;padding:10px 12px;border-radius:99px}
+nav a:hover{background:var(--areia)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:9}}
+
+/* hero */
+.hero{background:var(--mar);color:#fff}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:clamp(28px,6vw,80px);align-items:center}
+.hero .lead{color:#bfe0e6}
+.hero button{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+.hero button[aria-pressed=true]{background:#fff;color:var(--mar);border-color:#fff}
+.ctl{margin-top:24px;display:grid;gap:16px;max-width:520px}
+.ctl label,.ctl .k{font-size:15px;color:#bfe0e6;display:block;margin-bottom:6px}
+.ctl input{font:16px "DM Sans",sans-serif;padding:0 14px;min-height:46px;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.2);color:#fff;width:100%}
+.at{display:flex;gap:8px}
+.at input{flex:1}
+a.real{background:var(--sol);border-color:var(--sol);color:#fff;font-weight:700;flex:none}
+a.real[hidden]{display:none}
+.hint{font-size:14px;color:#bfe0e6;margin:6px 0 0}
+.hint a{color:#fff}
+@media(max-width:820px){.hero .in{grid-template-columns:minmax(0,1fr)}}
+
+/* phone */
+.phone{width:min(100%,370px);margin:0 auto;background:#0d0f10;border-radius:48px;padding:11px;box-shadow:0 30px 70px rgba(0,0,0,.4),inset 0 0 0 2px #2c3133}
+.scr{position:relative;background:#fff;color:#111;border-radius:38px;overflow:hidden;font-size:13px;line-height:1.35}
+.sb{display:flex;justify-content:space-between;padding:12px 26px 2px;font-weight:700}
+.tp{padding:6px 16px 10px;font-weight:700;font-size:17px}
+.pr{display:flex;align-items:center;gap:18px;padding:0 16px}
+.av{width:80px;height:80px;border-radius:50%;flex:none;padding:3px;background:linear-gradient(135deg,var(--sol),#ffc27a)}
+.av img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid #fff}
+.st{display:flex;flex:1;justify-content:space-around;text-align:center}
+.st b{display:block;font-size:16px}
+.bio{padding:10px 16px 6px;white-space:pre-line}
+.bio strong{display:block}
+.bt{display:flex;gap:6px;padding:4px 16px 12px}
+.bt span{flex:1;text-align:center;background:#efefef;border-radius:8px;padding:7px 0;font-weight:700}
+.hl{display:flex;gap:12px;padding:2px 14px 12px;overflow-x:auto;scrollbar-width:none}
+.h{flex:none;width:62px;text-align:center;font-size:12.5px}
+.ring{width:62px;height:62px;border-radius:50%;padding:2px;border:1px solid #d4d4d4;margin-bottom:4px}
+.ring>*{width:100%;height:100%;border-radius:50%;object-fit:cover;display:grid;place-items:center}
+.ring svg{width:26px;height:26px}
+.tb{display:flex;border-top:1px solid #e6e6e6}
+.tb span{flex:1;text-align:center;padding:8px 0;color:#999}
+.tb span:first-child{color:#111;border-bottom:2px solid #111}
+.g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+.t{position:relative;aspect-ratio:3/4;overflow:hidden;padding:0;border:0!important;border-radius:0;min-height:0;background:#ddd!important;cursor:pointer;display:block}
+.t img{width:100%;height:100%;object-fit:cover;transition:filter .35s}
+.t .lb{position:absolute;inset:auto 0 0 0;padding:18px 6px 6px;background:linear-gradient(transparent,rgba(0,0,0,.7));color:#fff;font-size:12.5px;line-height:1.2;text-align:start;opacity:0;transition:opacity .25s}
+.t .dot{position:absolute;top:6px;left:6px;font-size:12px;font-weight:700;color:#fff;padding:1px 8px;border-radius:99px;opacity:0;transition:opacity .25s}
+.show .t .lb,.show .t .dot{opacity:1}
+.pv{position:absolute;inset:0;background:#fff;display:flex;flex-direction:column;z-index:3;overflow-y:auto}
+.pv[hidden]{display:none}
+.pv header{display:flex;align-items:center;gap:10px;padding:42px 14px 8px;font-weight:700}
+.pv header img{width:30px;height:30px;border-radius:50%;object-fit:cover}
+.pv header button{margin-left:auto;min-height:36px;padding:0 12px;font-size:14px;color:#111!important;background:#efefef!important;border:0}
+.pv .ph{aspect-ratio:3/4;overflow:hidden;flex:none}
+.pv .ph img{width:100%;height:100%;object-fit:cover}
+.pv .cap{padding:10px 14px 4px;font-size:14px}
+.pv .how{margin:6px 14px 16px;background:#f3e9d8;border-radius:14px;padding:12px 14px;font-size:13.5px}
+.pv .how b{display:block;margin-bottom:4px}
+.pv .how ol{margin:0;padding-left:18px}
+.pv .how a{color:var(--pin);font-weight:700}
+
+/* climas */
+.f-nat img{filter:none}
+.f-our img{filter:sepia(.22) saturate(1.2) brightness(1.04) hue-rotate(-6deg)}
+.f-azul img{filter:saturate(.95) brightness(1.06) contrast(1.06) hue-rotate(6deg)}
+.f-vivo img{filter:saturate(1.35) contrast(1.1)}
+
+/* tipos de foto */
+.types{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px;margin-top:26px}
+.ty{background:var(--bg);border-radius:20px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
+.ty>img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.ty .b{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.ty h3{margin:0;display:flex;align-items:center;gap:8px}
+.ty h3 span{font:700 13px "DM Sans";background:var(--sol);color:#fff;border-radius:99px;padding:2px 9px}
+.ty p{font-size:15px;margin:0;color:var(--soft)}
+.ty ol{margin:0;padding-left:20px;font-size:15px}
+.ty ol li{margin-bottom:4px}
+.ty a.pin{margin-top:auto;align-self:flex-start;min-height:40px;font-size:15px}
+
+@media(max-width:600px){.types{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}.types>*{flex:0 0 82%;scroll-snap-align:start}}
+
+/* proxima */
+.loop{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:24px 0}
+.loop button{height:auto;min-height:0;padding:0;border-radius:16px;overflow:hidden;flex-direction:column;align-items:stretch;border:3px solid transparent;background:transparent}
+.loop button img{aspect-ratio:3/4;object-fit:cover;width:100%}
+.loop button span{padding:6px 4px;font-size:14px;font-weight:700;text-align:center;color:var(--ink)}
+.loop button[aria-pressed=true]{border-color:var(--ink);background:transparent}
+.loop button.nx{border-color:var(--sol)}
+@media(max-width:700px){.loop{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.ans{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:20px;align-items:center;background:var(--mar);color:#fff;border-radius:24px;padding:18px}
+.ans img{border-radius:14px;aspect-ratio:3/4;object-fit:cover;width:100%}
+.ans .tg{font-size:14px;color:#ffc27a;font-weight:700}
+.ans p{color:#cfe8ee;margin:0 0 10px}
+@media(max-width:520px){.ans{grid-template-columns:minmax(0,110px) minmax(0,1fr);gap:14px}}
+
+/* compare grids */
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,4vw,48px);margin-top:24px}
+.cmp .g{border-radius:14px;overflow:hidden;gap:3px}
+.cmp .t{cursor:default}
+.cmp h3{display:flex;align-items:center;gap:8px}
+.cmp h3 i{font-style:normal;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:16px}
+.cmp p{font-size:15px;color:var(--soft);margin-top:10px}
+@media(max-width:600px){.cmp{grid-template-columns:minmax(0,1fr)}}
+
+/* agora */
+.agora{background:var(--sol);color:#fff}
+.agora .lead{color:#fff;opacity:.9}
+.agora button{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+.agora button[aria-pressed=true]{background:#fff;color:var(--sol);border-color:#fff}
+.go3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:24px 0 16px}
+.go3 button{position:relative;height:auto;min-height:130px;padding:0;border-radius:22px;overflow:hidden;border:4px solid transparent!important;align-items:flex-end;justify-content:flex-start}
+.go3 button img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.go3 button::before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(0,0,0,.6));z-index:1}
+.go3 button span{position:relative;z-index:2;font:800 clamp(22px,3.4vw,32px) Archivo,sans-serif;padding:14px 16px;color:#fff}
+.go3 button[aria-pressed=true]{border-color:#fff!important;background:transparent}
+.go3 button[aria-pressed=true]::after{content:"✓";position:absolute;top:10px;right:12px;z-index:2;width:32px;height:32px;border-radius:50%;background:#fff;color:var(--sol);display:grid;place-items:center;font-weight:800}
+@media(max-width:520px){.go3{gap:8px}.go3 button{min-height:100px}.go3 button span{padding:10px}}
+.cl3{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:15px}
+.draw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+@media(max-width:860px){.draw{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}.draw>*{flex:0 0 82%;scroll-snap-align:start}}
+.dc{background:#fff;color:#132126;border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.dc .ph{position:relative}
+.dc .ph img{width:100%;aspect-ratio:3/4;object-fit:cover;transition:filter .3s}
+.dc .ph .n{position:absolute;top:10px;left:10px;background:#132126;color:#fff;font-weight:700;font-size:13px;border-radius:99px;padding:3px 11px}
+.dc .ph button{position:absolute;bottom:10px;right:10px;min-height:38px;font-size:14px;background:rgba(0,0,0,.55)!important;color:#fff!important;border:0!important;padding:0 14px}
+.dc .b{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.dc h3{font-size:20px;margin:0}
+.dc .sec{font-size:15px;line-height:1.45}
+.dc .sec b{display:block;font-size:13px;color:#b8401f;margin-bottom:2px}
+.dc .ed{background:#f3e9d8;border-radius:14px;padding:10px 12px;font-size:14.5px}
+.dc .ed b{color:#132126}
+.dc a.pin{align-self:flex-start;min-height:40px;font-size:14px;margin-top:auto}
+.again{background:#fff!important;color:var(--sol)!important;border-color:#fff!important;font-weight:700;margin-top:18px}
+@media(prefers-reduced-motion:no-preference){.dc{animation:pop .45s both}.dc:nth-child(2){animation-delay:.08s}.dc:nth-child(3){animation-delay:.16s}@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}}
+
+/* ideias por esporte */
+.filt{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin:22px 0 18px}
+.filt button{flex:none}
+.kit{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media(max-width:860px){.kit{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}.kit>*{flex:0 0 78%;scroll-snap-align:start}}
+.kc{position:relative;background:var(--bg);border-radius:20px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
+.kc>img{aspect-ratio:3/4;object-fit:cover;width:100%}
+.kc .stp{position:absolute;top:10px;left:10px;background:var(--sol);color:#fff;font-weight:700;font-size:13px;padding:3px 11px;border-radius:99px}
+.kc .stp i{font-style:normal;opacity:.8;margin-right:4px}
+.kc .b{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.kc h3{font-size:18px;margin:0}
+.kc p{font-size:14.5px;margin:0}
+.kc p b{display:block;font-size:13px;color:var(--soft);font-weight:700}
+.kc .fm{display:inline-block;align-self:flex-start;font-size:13px;font-weight:700;background:var(--areia);border-radius:99px;padding:3px 10px}
+.kc a.pin{margin-top:auto;align-self:flex-start;min-height:38px;font-size:14px;padding:0 14px}
+.how2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:18px}
+.how2>div{background:var(--mar);color:#fff;border-radius:20px;padding:18px}
+.how2 h3{color:#fff;font-size:18px}
+.how2 p{color:#cfe8ee;font-size:15px;margin:0 0 10px}
+.seq{display:flex;align-items:center;gap:6px}
+.seq img{width:52px;aspect-ratio:3/4;object-fit:cover;border-radius:8px}
+.seq span{color:#ffc27a;font-weight:700}
+.nav{display:flex;gap:8px;justify-content:flex-end;align-items:center;margin-top:18px;flex-wrap:wrap}
+.lucky{background:var(--sol)!important;color:#fff!important;border-color:var(--sol)!important;font-weight:700}
+.pick{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:20px;align-items:center;background:var(--bg);border:2px solid var(--sol);border-radius:24px;padding:16px;margin-top:18px}
+.pick[hidden]{display:none}
+.pick img{border-radius:14px;aspect-ratio:3/4;object-fit:cover;width:100%}
+.pick .tg{font-size:14px;color:var(--sol);font-weight:700}
+.pick p{margin:0 0 10px;color:var(--soft)}
+@media(max-width:520px){.pick{grid-template-columns:minmax(0,110px) minmax(0,1fr);gap:14px}}
+
+/* nota */
+.nota{background:var(--areia)}
+.ns{display:grid;gap:22px;margin-top:24px}
+.nstep{background:var(--bg);border-radius:20px;padding:18px;border:1px solid var(--line)}
+.nstep h3{display:flex;gap:10px;align-items:center}
+.nstep h3 span{width:30px;height:30px;border-radius:50%;background:var(--sol);color:#fff;display:grid;place-items:center;font:700 15px "DM Sans";flex:none}
+.nstep input[type=text]{font:16px "DM Sans",sans-serif;padding:0 14px;min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);flex:1}
+.upl{position:relative;overflow:hidden;background:var(--mar)!important;color:#fff!important;border-color:var(--mar)!important;font-weight:700}
+.upl input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.ug{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-width:460px;margin-top:14px}
+.ug figure{margin:0}
+.ug img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px}
+.ug select{width:100%;font:14px "DM Sans",sans-serif;min-height:40px;margin-top:4px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.ug figcaption{font-size:13px;color:var(--soft)}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:var(--sol);flex:none}
+.go{background:var(--sol)!important;color:#fff!important;border-color:var(--sol)!important;font-weight:700;font-size:18px;min-height:52px;padding:0 26px}
+.res{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:24px;align-items:start;background:var(--mar);color:#fff;border-radius:24px;padding:22px}
+.res[hidden]{display:none}
+.score{font:800 clamp(64px,12vw,96px)/1 Archivo,sans-serif}
+.score small{font-size:.35em;opacity:.7}
+.res h3{color:#fff;font-size:24px;margin-top:8px}
+.bars div{font-size:14px;color:#cfe8ee;margin-bottom:8px}
+.bars i{display:block;height:8px;border-radius:99px;background:rgba(255,255,255,.15);margin-top:4px;overflow:hidden}
+.bars i b{display:block;height:100%;background:#ffc27a}
+.res ul{margin:8px 0 0;padding-left:20px;color:#e6f4f6}
+.res li{margin-bottom:8px}
+@media(max-width:640px){.res{grid-template-columns:minmax(0,1fr)}}
+/* clima */
+.cl{background:var(--mar);color:#fff}
+.cl .lead{color:#bfe0e6}
+.cl button{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+.cl button[aria-pressed=true]{background:#fff;color:var(--mar);border-color:#fff}
+.clg{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:clamp(24px,5vw,60px);align-items:start;margin-top:24px}
+@media(max-width:760px){.clg{grid-template-columns:minmax(0,1fr)}}
+.ba{position:relative;aspect-ratio:3/4;border-radius:20px;overflow:hidden;user-select:none}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba .af{clip-path:inset(0 0 0 50%)}
+.ba .ln{position:absolute;top:0;bottom:0;left:50%;width:3px;background:#fff;transform:translateX(-50%);pointer-events:none}
+.ba .ln::after{content:"↔";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;background:#fff;color:var(--mar);display:grid;place-items:center;font-weight:700}
+.ba .tagL,.ba .tagR{position:absolute;bottom:10px;font-size:13px;font-weight:700;background:rgba(0,0,0,.5);padding:3px 10px;border-radius:99px}
+.ba .tagL{left:10px}.ba .tagR{right:10px}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.recipe{display:grid;gap:14px}
+.rbox{background:rgba(255,255,255,.08);border-radius:18px;padding:18px}
+.rbox h3{font-size:18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.rbox h3 small{font:500 13px "DM Sans";background:#ffc27a;color:#132126;border-radius:99px;padding:2px 10px}
+.rbox ol{margin:0;padding-left:20px;color:#d8eef2;font-size:15.5px}
+.rbox ol li{margin-bottom:6px}
+.vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;margin:10px 0}
+.vals div{background:rgba(0,0,0,.2);border-radius:12px;padding:8px 12px;font-size:14px;color:#cfe8ee}
+.vals b{display:block;color:#fff;font-size:18px}
+.pal{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-radius:16px;overflow:hidden;margin-top:30px}
+.pal div{aspect-ratio:2/1;display:flex;align-items:flex-end;padding:8px 10px;font-size:13px;font-weight:700}
+
+/* destaques */
+.hls{display:flex;flex-wrap:wrap;gap:clamp(14px,3vw,34px);margin:22px 0 10px}
+.hls .h{width:auto;font-size:15px;font-weight:500}
+.hls .ring{width:clamp(78px,16vw,104px);height:clamp(78px,16vw,104px);margin:0 auto 8px}
+.hls .ring svg{width:40%;height:40%}
+
+/* pinterest */
+.pinb{background:#fff0f1;color:#3b0a10}
+:root[data-theme=dark] .pinb{background:#2a1013;color:#ffe3e6}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .pinb{background:#2a1013;color:#ffe3e6}}
+.pinb .lead{color:inherit;opacity:.8}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}
+.chips a{min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border-radius:99px;background:var(--pin);color:#fff;text-decoration:none;font-weight:500}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+.steps div{border-top:3px solid var(--pin);padding-top:10px;font-size:16px}
+.steps b{display:block;font-family:Archivo;font-size:20px}
+
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;margin-top:22px}
+.tip{border-top:3px solid var(--sol);padding-top:12px}
+.tip p{font-size:16px;margin:0}
+footer{background:#0b1a20;color:#a9bcc0;font-size:14px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+  <div class="in">
+    <div>
+      <p class="lead" style="margin-bottom:8px">Ideias para o seu Instagram,</p>
+      <h1>Malu: praia, trilha e esporte</h1>
+      <p class="lead">Não é plano nem obrigação. São ideias para você olhar e pensar “quero assim”. <b style="color:#fff">Toque nas fotos do celular</b> para ver como tirar cada uma.</p>
+      <div class="ctl">
+        <div><label for="nm">Nome</label><input id="nm" value="Malu" autocomplete="off"></div>
+        <div>
+          <label for="us">@ do Instagram (opcional)</label>
+          <div class="at"><input id="us" placeholder="digite o seu @" autocomplete="off" autocapitalize="off" spellcheck="false"><a class="btn real" id="real" href="#" target="_blank" rel="noopener" hidden>Abrir ↗</a></div>
+          <p class="hint">Digitando o @, aparece um botão que abre o perfil real no Instagram.</p>
+        </div>
+        <div><span class="k">Clima das fotos</span><div class="row" id="clima"></div><p class="hint"><a href="#clima-como">Como deixar as fotos assim ↓</a></p></div>
+        <div><span class="k">Ver o segredo do grid</span><div class="row"><button type="button" id="seg" aria-pressed="false">Mostrar o tipo de cada foto</button></div></div>
+      </div>
+    </div>
+    <div class="phone" aria-label="Simulação do perfil no Instagram">
+      <div class="scr f-our" id="scr">
+        <div class="sb"><span>9:41</span><span>▮▮▮</span></div>
+        <div class="tp" id="pu">malu</div>
+        <div class="pr">
+          <div class="av"><img src="img/retrato.jpg" alt=""></div>
+          <div class="st"><div><b>9</b>posts</div><div><b>—</b>seguidores</div><div><b>—</b>seguindo</div></div>
+        </div>
+        <div class="bio"><strong id="pn">Malu | praia, trilha & esporte</strong>🌊 surf cedo · 🏊‍♀️ natação · 🥊 muay thai
+⛰️ trilha no fim de semana · Rio</div>
+        <div class="bt"><span>Seguir</span><span>Mensagem</span></div>
+        <div class="hl" id="hl"></div>
+        <div class="tb"><span>▦</span><span>☐</span></div>
+        <div class="g" id="g"></div>
+        <div class="pv" id="pv" hidden>
+          <header><img src="img/retrato.jpg" alt=""><span class="un">malu</span><button type="button" id="pvx">Voltar</button></header>
+          <div class="ph"><img id="pvi" src="" alt=""></div>
+          <div class="cap"><b class="un">malu</b> <span id="pvc"></span></div>
+          <div class="how" id="pvh"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="scroll" aria-label="Seções">
+  <a href="#agora">Tô indo agora</a><a href="#tipos">6 tipos de foto</a><a href="#proxima">Qual a próxima?</a><a href="#ideias">Ideias</a><a href="#clima-como">Climas</a><a href="#destaques">Destaques</a><a href="#pinterest">Pinterest</a><a href="#nota">Nota do perfil</a>
+</nav>
+
+<section class="band agora" id="agora">
+  <div class="in">
+    <h2>Tô indo agora para…</h2>
+    <p class="lead">Toque onde você está indo. A página sorteia 3 fotos para você tirar hoje, com o jeito de tirar, o formato e a edição.</p>
+    <div class="go3" id="go3"></div>
+    <div class="cl3"><span>Edição com o clima:</span><div class="row" id="clima3"></div></div>
+    <div class="draw" id="draw" aria-live="polite"></div>
+    <button type="button" class="again" id="again" hidden>Sortear outras 3</button>
+  </div>
+</section>
+
+
+<section class="band sand" id="tipos">
+  <div class="in">
+    <h2>O segredo: 6 tipos de foto</h2>
+    <p class="lead">Um perfil bonito alterna estes seis tipos. Cada um tem um passo a passo simples, e não precisa entender de fotografia.</p>
+    <div class="types" id="types"></div>
+  </div>
+</section>
+
+<section class="band sand" id="proxima">
+  <div class="in">
+    <h2>Qual vai ser a próxima foto?</h2>
+    <p class="lead">Sem calendário. Toque no tipo da <b>última</b> foto que você postou e a página sugere a próxima, para o grid nunca repetir.</p>
+    <div class="loop" id="loop"></div>
+    <div class="ans" id="ans" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="in">
+    <h2>Mesmas fotos, perfis diferentes</h2>
+    <p class="lead">As 9 fotos são exatamente as mesmas. Só mudam a ordem e a edição.</p>
+    <div class="cmp">
+      <div><h3><i style="background:#9aa5a8">✕</i>Sem padrão</h3><div class="g" id="bad"></div><p>Tipos iguais juntos e um filtro diferente em cada foto. Parece um rolo de câmera.</p></div>
+      <div><h3><i style="background:var(--mata)">✓</i>Com padrão</h3><div class="g f-our" id="good"></div><p>Os tipos se revezam e a edição é uma só. Parece o perfil de alguém com estilo.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band sand" id="ideias">
+  <div class="in">
+    <h2>O que postar, esporte por esporte</h2>
+    <p class="lead">Cada esporte rende 4 fotos: <b>antes</b>, <b>em movimento</b>, <b>depois</b> e um <b>detalhe</b>. Escolha o esporte e veja como tirar cada uma.</p>
+    <div class="filt" id="filt" role="group" aria-label="Escolher esporte"></div>
+    <div class="kit" id="kit"></div>
+    <div class="how2" id="how2"></div>
+  </div>
+</section>
+
+<section class="band cl" id="clima-como">
+  <div class="in">
+    <h2>Como deixar as fotos com esse clima</h2>
+    <p class="lead">Escolha o clima, arraste a foto para comparar o antes e o depois e siga a receita. Dá para fazer de dois jeitos, os dois grátis.</p>
+    <div class="row" id="clima2" style="margin-top:20px"></div>
+    <div class="clg">
+      <div class="ba" id="ba"><img src="img/praia-surf.jpg" alt="Foto original"><img class="af" id="baf" src="img/praia-surf.jpg" alt="Foto editada"><div class="ln" id="bln"></div><span class="tagL">Antes</span><span class="tagR">Depois</span><input type="range" id="bar" min="0" max="100" value="50" aria-label="Comparar antes e depois"></div>
+      <div class="recipe" id="recipe"></div>
+    </div>
+    <div class="pal">
+      <div style="background:#0c4a5e;outline:1px solid rgba(255,255,255,.2)">Mar</div><div style="background:#2a8aa6">Água</div><div style="background:#e9d8bc;color:#132126">Areia</div><div style="background:#2e6b4a">Mata</div><div style="background:#ff5a36">Pôr do sol</div>
+    </div>
+    <p class="note" style="color:#bfe0e6;margin-top:12px">Os valores são um ponto de partida: teste numa foto e ajuste até gostar. O filtro do Instagram é o jeito rápido e chega perto. O Lightroom é o jeito caprichado e deixa todas as fotos iguais. A comparação acima é uma simulação feita pela página.</p>
+  </div>
+</section>
+
+<section class="band" id="destaques">
+  <div class="in">
+    <h2>Destaques: a vitrine do perfil</h2>
+    <p class="lead">Os melhores stories de cada assunto ficam guardados aqui. Escolha um estilo de capa e use o mesmo em todas.</p>
+    <div class="row" id="cs"></div>
+    <div class="hls" id="hls"></div>
+    <p class="note">Como fazer: no Canva (grátis), crie um story com fundo da cor e um ícone branco, ou use um recorte de foto. Poste nos stories e, ao criar o destaque, escolha essa imagem como capa.</p>
+  </div>
+</section>
+
+<section class="band pinb" id="pinterest">
+  <div class="in">
+    <h2>Pinterest: o caderno de ideias</h2>
+    <p class="lead">O Pinterest é o melhor lugar para ver “como outras pessoas fotografam isso”. Toque numa busca pronta:</p>
+    <div class="chips" id="chips"></div>
+    <div class="steps">
+      <div><b>1. Crie uma pasta</b>Chame de “Meu Instagram”. É uma pasta secreta, só você vê.</div>
+      <div><b>2. Salve 20 fotos</b>Só as que você gostaria de tirar. Sem pensar muito.</div>
+      <div><b>3. Leve para a praia</b>Antes de sair, abra a pasta e escolha 2 fotos para copiar a ideia.</div>
+    </div>
+  </div>
+</section>
+
+<section class="band nota" id="nota">
+  <div class="in">
+    <h2>Nota do perfil: está no padrão?</h2>
+    <p class="lead">Escolha as últimas fotos que você postou e a página dá uma nota de 0 a 10, com dicas do que melhorar. As fotos não saem do celular: a análise é feita aqui mesmo.</p>
+    <div class="ns">
+      <div class="nstep"><h3><span>1</span>Abra o seu perfil para conferir a ordem</h3>
+        <div class="at" style="max-width:520px"><input type="text" id="us2" placeholder="digite o seu @" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="@ do Instagram"><a class="btn real" id="real2" href="#" target="_blank" rel="noopener" hidden>Abrir ↗</a></div>
+        <p class="note" style="margin:8px 0 0">O Instagram não deixa outros sites lerem as fotos de um perfil. Por isso, no passo 2, as fotos são escolhidas da galeria do celular.</p></div>
+      <div class="nstep"><h3><span>2</span>Escolha as últimas fotos postadas (até 9)</h3>
+        <div class="row"><label class="btn upl">Escolher fotos da galeria<input type="file" id="up" accept="image/*" multiple></label><button type="button" id="ex">Testar com o exemplo</button></div>
+        <p class="note" style="margin:8px 0 0">Escolha na ordem do perfil, da mais nova para a mais antiga. Depois marque o tipo de cada foto.</p>
+        <div class="ug" id="ug"></div></div>
+      <div class="nstep"><h3><span>3</span>Três perguntas rápidas</h3>
+        <label class="chk"><input type="checkbox" id="q1">A minha foto de perfil mostra o meu rosto, bem iluminado</label>
+        <label class="chk"><input type="checkbox" id="q2">A minha bio diz em uma ou duas linhas o que eu vivo (praia, trilha, esporte)</label>
+        <label class="chk"><input type="checkbox" id="q3">Os meus destaques têm capas no mesmo estilo</label></div>
+      <div><button type="button" class="btn go" id="calc">Ver minha nota</button></div>
+      <div class="res" id="res" hidden aria-live="polite"></div>
+      <p class="note">A nota é uma estimativa automática: olha a cor e a luz das fotos, a ordem dos tipos e as três perguntas. Serve de termômetro, não de regra.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="in">Fotos ilustrativas do banco gratuito Pexels, só para mostrar a ideia. No seu perfil de verdade entram as suas fotos. O nome “malu” no celular é só exemplo e não aponta para nenhum perfil.</div>
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const hooks=[];
+const im=f=>`img/${f}.jpg`;
+const pinU=q=>'https://br.pinterest.com/search/pins/?q='+encodeURIComponent(q);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* 6 tipos */
+const T={
+ pais:{n:'Paisagem',c:'#2a8aa6',img:'praia-dois-irmaos',d:'O lugar é a estrela. Você aparece pequena ou nem aparece.',s:['Fique de pé, celular na vertical.','Deixe o céu ocupar 1/3 da foto e o chão ou o mar 2/3.','Se você aparecer, bem pequena num dos cantos.'],q:'fotos paisagem praia rio de janeiro aesthetic'},
+ acao:{n:'Esporte em ação',c:'#ff5a36',img:'surf-onda',d:'Você praticando: surf, natação, muay thai. Movimento de verdade, sem pose.',s:['Peça para alguém fotografar segurando o botão (várias fotos seguidas).','Quem fotografa fica parado. Quem se mexe é você.','Escolha a foto do meio do movimento: chute no alto, braço fora da água.'],q:'surf girl photography action'},
+ det:{n:'Detalhe',c:'#2e6b4a',img:'pes-areia',d:'Bem de perto: pé na areia, tênis sujo, luva, touca de natação.',s:['Chegue perto, uns 30 cm.','Fotografe de cima ou na altura do objeto.','O fundo pode ficar desfocado: toque no objeto na tela para focar.'],q:'feet in sand beach aesthetic photo'},
+ cost:{n:'De costas',c:'#0c4a5e',img:'trilha-cachoeira',d:'Você olhando a paisagem. Mostra o momento sem precisar fazer cara.',s:['Olhe para o mar, a cachoeira ou a vista.','Quem fotografa fica 4 ou 5 passos atrás, celular na altura da cintura.','Você no terço da esquerda ou da direita, nunca colada na borda.'],q:'back view girl beach photo ideas'},
+ ret:{n:'Retrato natural',c:'#e98a5f',img:'retrato',d:'O seu rosto, rindo de verdade. Faz as pessoas se aproximarem.',s:['Sol de lado ou nas costas de quem fotografa.','Converse ou conte uma piada enquanto fotografa: a risada sai sozinha.','Enquadre do peito para cima, com um pouco de paisagem atrás.'],q:'candid laughing photo beach natural'},
+ mom:{n:'Momento',c:'#b07a3c',img:'praia-coco',d:'O antes ou o depois: coco, açaí, mochila, prancha na areia.',s:['Segure o objeto na frente, com a paisagem atrás.','Toque no objeto na tela para focar nele.','Mostre só as mãos. Ninguém precisa posar.'],q:'coconut beach aesthetic photo hand'}};
+const order=['pais','acao','det','cost','ret','mom'];
+$('types').innerHTML=order.map((k,i)=>{const t=T[k];return `<article class="ty"><img src="${im(t.img)}" alt="" loading="lazy"><div class="b"><h3><span>${i+1}</span>${t.n}</h3><p>${t.d}</p><ol>${t.s.map(x=>`<li>${x}</li>`).join('')}</ol><a class="btn pin" href="${pinU(t.q)}" target="_blank" rel="noopener">Exemplos no Pinterest ↗</a></div></article>`}).join('');
+
+/* grid */
+const PIL={praia:['Praia','#2a8aa6'],trilha:['Trilha','#2e6b4a'],esporte:['Esporte','#ff5a36']};
+const grid=[
+ ['praia-dois-irmaos','praia','pais','O lugar onde tudo começa.'],
+ ['surf-onda','esporte','acao','Primeira onda boa do dia. A gente nunca esquece.'],
+ ['trilha-tenis','trilha','det','Tênis sujo = fim de semana bem vivido.'],
+ ['trilha-cachoeira','trilha','cost','O prêmio de toda subida.'],
+ ['pes-areia','praia','det','Pé na areia, cabeça no lugar.'],
+ ['muay-chute','esporte','acao','Tem dia que a terapia usa luva.'],
+ ['natacao-bracada','esporte','acao','Uma braçada de cada vez.'],
+ ['trilha-vista','trilha','pais','Lá de cima a cidade fica pequena.'],
+ ['praia-coco','praia','mom','Coco gelado: a recompensa oficial.']];
+const tile=(x,i,btn)=>`<${btn?'button type="button"':'div'} class="t" data-i="${i}"><img src="${im(x[0])}" alt="${T[x[2]].n}" loading="lazy"><span class="dot" style="background:${T[x[2]].c}">${T[x[2]].n}</span><span class="lb">${PIL[x[1]][0]}</span></${btn?'button':'div'}>`;
+$('g').innerHTML=grid.map((x,i)=>tile(x,i,1)).join('');
+$('good').innerHTML=grid.map((x,i)=>tile(x,i,0)).join('');
+const bad=[1,5,6,2,4,8,0,7,3];
+const badF=['grayscale(1)','saturate(2)','sepia(.7)','hue-rotate(35deg) saturate(1.4)','contrast(1.6) brightness(.85)','none','brightness(1.3) saturate(.5)','sepia(.3) hue-rotate(-30deg)','saturate(1.8) contrast(1.3)'];
+$('bad').innerHTML=bad.map((k,j)=>tile(grid[k],k,0).replace('<img ',`<img style="filter:${badF[j]}" `)).join('');
+
+/* post view */
+$('g').addEventListener('click',e=>{const b=e.target.closest('.t');if(!b)return;const x=grid[b.dataset.i],t=T[x[2]];
+ $('pvi').src=im(x[0]);$('pvi').alt=t.n;$('pvc').textContent=x[3];
+ $('pvh').innerHTML=`<b>Como tirar: ${t.n}</b><ol>${t.s.map(s=>`<li>${s}</li>`).join('')}</ol><p style="margin:8px 0 0"><a href="${pinU(t.q)}" target="_blank" rel="noopener">Ver exemplos no Pinterest ↗</a></p>`;
+ $('pv').hidden=false;$('pv').scrollTop=0;$('pvx').focus()});
+$('pvx').addEventListener('click',()=>{$('pv').hidden=true});
+
+/* proxima */
+const why={pais:'Depois de uma paisagem, o grid pede gente e movimento.',acao:'Depois de muito movimento, um detalhe dá descanso para o olho.',det:'Depois de um detalhe, volte a aparecer, mas sem precisar posar.',cost:'Já teve você de costas: agora é a vez do rosto.',ret:'Depois do rosto, um momento leve do dia.',mom:'Fechou a volta: hora de abrir com uma paisagem bonita.'};
+let lastT='mom';
+const drawLoop=()=>{const nx=order[(order.indexOf(lastT)+1)%6];
+ $('loop').innerHTML=order.map(k=>`<button type="button" data-k="${k}" aria-pressed="${k===lastT}" class="${k===nx?'nx':''}"><img src="${im(T[k].img)}" alt=""><span>${T[k].n}</span></button>`).join('');
+ const t=T[nx];$('ans').innerHTML=`<img src="${im(t.img)}" alt=""><div><div class="tg">Próxima sugestão</div><h3 style="color:#fff">${t.n}</h3><p>${why[lastT]}</p><p style="font-size:15px">${t.s[0]}</p><a class="btn pin" href="${pinU(t.q)}" target="_blank" rel="noopener">Exemplos no Pinterest ↗</a></div>`};
+$('loop').addEventListener('click',e=>{const b=e.target.closest('button');if(b){lastT=b.dataset.k;drawLoop()}});
+drawLoop();
+
+/* ideias por esporte */
+const K={
+ surf:{n:'Surf',q:'surf girl photography',c:[
+  ['Antes','praia-prancha2','Olhando o mar com a prancha','Quem fotografa fica na areia, uns 5 passos atrás, celular na altura da cintura. Olhe para o mar, não para a câmera.','Foto vertical','surfboard girl beach photo'],
+  ['Em movimento','surf-onda','Na onda','Alguém na areia usa o zoom 2x e segura o botão da câmera para tirar várias seguidas. Depois escolha a do meio da manobra.','A estrela do post','surf girl photography action'],
+  ['Depois','praia-surf','Saindo da água','Cabelo molhado, prancha no braço. De costas ou de lado, no fim da tarde.','Foto vertical','surfer girl walking out of water'],
+  ['Detalhe','pes-areia2','Pé na espuma','Celular apontado para baixo, a uns 30 cm do pé, esperando a onda chegar.','Detalhe para intercalar','feet beach waves aesthetic']]},
+ nat:{n:'Natação',q:'swimming aesthetic photography',c:[
+  ['Antes','natacao-raia','A raia e a água azul','Na borda, antes de entrar: a raia colorida, a touca, os óculos. Celular bem perto da água.','Detalhe para intercalar','swimming pool lane aesthetic'],
+  ['Em movimento','natacao-bracada','A braçada','Alguém agachado na borda, celular quase na altura da água, segurando o botão. A melhor é com o braço fora d’água.','A estrela do post','swimming photography freestyle'],
+  ['Depois','natacao-borda','Descansando na borda','De touca, braços apoiados na borda. Quem fotografa fica de pé, com o celular um pouco inclinado para baixo.','Retrato: mostra o rosto','swimmer resting pool edge photo'],
+  ['De cima','natacao-piscina','Você no meio do azul','Do alto (arquibancada ou trampolim), celular apontado direto para baixo.','Paisagem: dá respiro','swimming pool from above photo']]},
+ muay:{n:'Muay Thai',q:'muay thai aesthetic girl',c:[
+  ['Antes','esporte-faixa','Enfaixando a mão','Sente no banco, perto da janela. Foto só das mãos, de cima.','Detalhe para intercalar','hand wraps boxing aesthetic'],
+  ['Em movimento','muay-chute','O chute','Corpo inteiro, de lado, a uns 3 metros. Segure o botão durante o chute e escolha a foto com a perna no alto.','A estrela do post','muay thai woman photography'],
+  ['Depois','muay-chute2','No fim do treino','Corpo inteiro com o ringue ao fundo, você ainda suada. Sem pose.','Foto vertical','muay thai girl gym photo'],
+  ['Detalhe','esporte-luva','As luvas','Luvas penduradas ou no banco, luz da janela de lado. Sem mostrar o nome da academia.','Detalhe para intercalar','boxing gloves aesthetic photo']]},
+ praia:{n:'Praia',q:'beach instagram feed aesthetic',c:[
+  ['Chegada','praia-dois-irmaos','A praia de longe','De pé no calçadão ou na pedra, celular na vertical. Céu em cima, mar embaixo.','Paisagem','rio de janeiro beach photography'],
+  ['Momento','praia-coco','O coco gelado','Coco na mão, braço esticado, mar desfocado atrás. Toque no coco na tela para focar.','Momento','coconut beach aesthetic photo hand'],
+  ['Detalhe','pes-areia','Pé na areia','Sente e aponte o celular para os pés, a areia preenchendo a foto.','Detalhe para intercalar','feet in sand aesthetic'],
+  ['Retrato','retrato','Você rindo','Sol de lado, cabelo ao vento. Converse enquanto fotografa: a risada sai sozinha.','Retrato: mostra o rosto','candid laughing photo beach natural']]},
+ trilha:{n:'Trilha',q:'hiking photo ideas instagram',c:[
+  ['Começo','trilha-caminho','No caminho','Você subindo, de costas ou de lado. Quem fotografa fica parado, alguns passos abaixo.','Foto vertical','hiking trail photo ideas woman'],
+  ['Detalhe','trilha-tenis','O tênis sujo','Bem de perto, o tênis numa pedra ou na terra.','Detalhe para intercalar','hiking shoes aesthetic photo'],
+  ['Topo','trilha-vista','A vista lá de cima','Você pequena num canto, a cidade grande. Celular na altura da cintura.','Paisagem: a foto mais salva','hiking viewpoint photo girl back'],
+  ['Prêmio','trilha-cachoeira','A cachoeira','Você sentada de costas, olhando a queda d’água.','De costas','waterfall photo ideas girl']]},
+ novo:{n:'Coisas novas',q:'outdoor sports girl aesthetic',c:[
+  ['Stand up','standup','Stand up paddle','Mar parado de manhã. Foto da areia com zoom, ou do alto, você pequena no azul.','Paisagem','stand up paddle photography'],
+  ['Pedal','esporte-bike-sol','Pedal no fim de tarde','Silhueta contra o sol: quem fotografa fica de frente para o sol.','A estrela do post','bike sunset silhouette photo'],
+  ['Treino','esporte-kettlebell','Treino funcional','Só as mãos e o peso, de cima ou de lado.','Detalhe para intercalar','kettlebell aesthetic photo'],
+  ['Com amigas','trilha-cachoeira2','Cachoeira em grupo','Grupo pequeno, de longe, com a cachoeira atrás (com autorização das suas amigas).','Momento','waterfall friends photo ideas']]}};
+let cf='surf';
+$('filt').innerHTML=Object.entries(K).map(([k,v])=>`<button type="button" data-c="${k}">${v.n}</button>`).join('');
+const kc=(x,i)=>`<article class="kc"><img src="${im(x[1])}" alt="" loading="lazy"><span class="stp"><i>${i+1}</i>${x[0]}</span><div class="b"><h3>${x[2]}</h3><p><b>Como tirar</b>${x[3]}</p><span class="fm">${x[4]}</span><a class="btn pin" href="${pinU(x[5])}" target="_blank" rel="noopener">Pinterest ↗</a></div></article>`;
+const drawI=()=>{const k=K[cf];$('kit').innerHTML=k.c.map(kc).join('');$('kit').scrollTo({left:0});
+ const star=k.c.find(x=>x[4]==='A estrela do post')||k.c[0];
+ $('how2').innerHTML=`<div><h3>Jeito 1: uma de cada vez</h3><p>Poste primeiro “${star[2].toLowerCase()}”. Nos próximos posts, intercale as outras com fotos de outros assuntos. Uma saída rende várias semanas.</p></div><div><h3>Jeito 2: tudo num carrossel</h3><p>As 4 no mesmo post, nesta ordem. A capa (primeira) é a mais bonita.</p><div class="seq">${k.c.map((x,i)=>(i?'<span>→</span>':'')+`<img src="${im(x[1])}" alt="${x[0]}">`).join('')}</div></div>`;
+ $('filt').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===cf))};
+$('filt').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cf=b.dataset.c;drawI()}});
+drawI();
+
+/* climas */
+const CL={
+ our:{n:'Dourado',f:'sepia(.22) saturate(1.2) brightness(1.04) hue-rotate(-6deg)',ig:'Valencia',igt:'quente e luminoso',v:[['Temperatura','+12'],['Matiz','+5'],['Exposição','+0,2'],['Realces','−30'],['Sombras','+20'],['Vibração','+15']]},
+ azul:{n:'Fresco',f:'saturate(.95) brightness(1.06) contrast(1.06) hue-rotate(6deg)',ig:'Clarendon',igt:'azuis mais limpos e contraste',v:[['Temperatura','−8'],['Exposição','+0,3'],['Contraste','+10'],['Realces','−20'],['Brancos','+10'],['Saturação','−10']]},
+ vivo:{n:'Vivo',f:'saturate(1.35) contrast(1.1)',ig:'Juno',igt:'cores fortes e nítidas',v:[['Contraste','+20'],['Sombras','+10'],['Vibração','+30'],['Saturação','+10'],['Textura','+15'],['Clareza','+10']]},
+ nat:{n:'Sem edição',f:'none',ig:'Normal',igt:'a foto como saiu',v:[]}};
+let cur='our';
+const btns=id=>$(id).innerHTML=Object.entries(CL).map(([k,v])=>`<button type="button" data-c="${k}">${v.n}</button>`).join('');
+btns('clima');btns('clima2');btns('clima3');
+const recipe=k=>{const c=CL[k];if(!c.v.length)return `<div class="rbox"><h3>Sem edição</h3><ol><li>No Instagram, ao postar, deixe o filtro em “Normal”.</li><li>Funciona quando a luz já estava bonita (cedinho ou fim de tarde).</li><li>Mesmo assim, endireite o horizonte em “Editar → Ajustar”.</li></ol></div>`;
+ return `<div class="rbox"><h3>Jeito rápido: filtro do Instagram <small>2 minutos</small></h3><ol><li>Ao postar, depois de escolher a foto, toque em <b>Filtro</b>.</li><li>Escolha <b>${c.ig}</b> (${c.igt}). Toque de novo no filtro para diminuir a força: uns 60 a 70% fica natural.</li><li>Use <b>sempre o mesmo filtro</b>. É isso que cria o padrão. Se o Instagram mudar os nomes, escolha o que mais se parecer com o “depois” ao lado.</li></ol></div>
+ <div class="rbox"><h3>Jeito caprichado: Lightroom (grátis) <small>5 minutos</small></h3><ol><li>Abra a foto no app <b>Lightroom</b> e toque em <b>Editar</b>.</li><li>Em <b>Luz</b>, <b>Cor</b> e <b>Efeitos</b>, coloque estes números:</li></ol><div class="vals">${c.v.map(v=>`<div><b>${v[1]}</b>${v[0]}</div>`).join('')}</div><ol start="3"><li>Toque em <b>⋯ → Copiar configurações</b>. Abra a próxima foto, <b>⋯ → Colar</b>. Pronto: todas iguais.</li><li>Melhor ainda: <b>Predefinições → Criar</b>, com o nome “${c.n} Malu”. Aplique com um toque.</li></ol></div>
+ <div class="rbox"><h3>Alternativa: Snapseed (grátis)</h3><ol><li>Use a ferramenta de ajustar imagem (<b>Brilho, Calor, Saturação, Realces, Sombras</b>) com números parecidos.</li><li>Salve como <b>Look</b> e aplique nas outras fotos. Os nomes podem variar um pouco na versão nova do app.</li></ol></div>`};
+const setC=k=>{cur=k;const c=CL[k];
+ $('scr').className='scr f-'+k+($('seg').getAttribute('aria-pressed')==='true'?' show':'');
+ $('baf').style.filter=c.f;$('recipe').innerHTML=recipe(k);
+ document.querySelectorAll('#clima button,#clima2 button,#clima3 button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===k));hooks.forEach(f=>f())};
+['clima','clima2','clima3'].forEach(id=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(b)setC(b.dataset.c)}));
+$('seg').addEventListener('click',()=>{const on=$('seg').getAttribute('aria-pressed')!=='true';$('seg').setAttribute('aria-pressed',on);$('seg').textContent=on?'Esconder o tipo de cada foto':'Mostrar o tipo de cada foto';setC(cur)});
+$('bar').addEventListener('input',e=>{const v=e.target.value;$('baf').style.clipPath=`inset(0 0 0 ${v}%)`;$('bln').style.left=v+'%'});
+setC('our');
+
+/* agora: sorteio */
+const P3={praia:{n:'Praia',img:'praia-dois-irmaos',pool:[...K.praia.c,K.surf.c[0],K.surf.c[2],K.surf.c[3]]},
+ trilha:{n:'Trilha',img:'trilha-vista',pool:[...K.trilha.c,K.novo.c[3]]},
+ esporte:{n:'Esporte',img:'muay-chute',pool:[K.surf.c[1],...K.nat.c,...K.muay.c,K.novo.c[0],K.novo.c[1],K.novo.c[2]]}};
+const tipFor=f=>/natacao|standup|surf-/.test(f)?'Na água, o azul pode exagerar. Se ficar azul demais, tire 5 pontos de Saturação.':/bike-sol|praia-surf/.test(f)?'Contra o sol: suba Sombras para +30 para aparecer o rosto, ou deixe virar silhueta de propósito.':/faixa|luva|muay|kettlebell/.test(f)?'Dentro da academia a luz é amarelada. Baixe a Temperatura (−5 a −10) antes de aplicar o clima.':/trilha/.test(f)?'O verde da mata costuma ficar escuro. Sombras +20 e Vibração +10 ajudam.':'Céu estourado de branco? Realces −30 resolve.';
+let where='',drawn=[],prevImgs=[];
+const shuffle=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
+const edTxt=f=>{const c=CL[cur];if(!c.v.length)return `<b>Sem edição:</b> só endireite o horizonte e corte em 3:4.<br>${tipFor(f)}`;
+ return `<b>Clima ${c.n}:</b> no Instagram, filtro ${c.ig} com força em 60 a 70%. No Lightroom: ${c.v.slice(0,3).map(v=>v[0]+' '+v[1]).join(', ')}.<br>${tipFor(f)}`};
+const renderDraw=()=>{if(!drawn.length)return;$('draw').innerHTML=drawn.map((x,i)=>`<article class="dc"><div class="ph f-${cur}"><img src="${im(x[1])}" alt="${x[2]}"><span class="n">Foto ${i+1} · ${x[0]}</span><button type="button" data-raw="${i}">Ver sem edição</button></div><div class="b"><h3>${x[2]}</h3><div class="sec"><b>Como tirar</b>${x[3]}</div><div class="sec"><b>Formato</b>${x[4]}, vertical 3:4</div><div class="ed">${edTxt(x[1])}</div><a class="btn pin" href="${pinU(x[5])}" target="_blank" rel="noopener">Mais exemplos no Pinterest ↗</a></div></article>`).join('')};
+const doDraw=()=>{const pool=P3[where].pool;let pick=shuffle(pool.filter(x=>!prevImgs.includes(x[1])));if(pick.length<3)pick=shuffle(pool);
+ const seen=new Set(),kinds=new Set();drawn=[];for(const x of pick){if(kinds.has(x[0])||seen.has(x[1]))continue;kinds.add(x[0]);seen.add(x[1]);drawn.push(x);if(drawn.length===3)break}for(const x of pick){if(drawn.length===3)break;if(!seen.has(x[1])){seen.add(x[1]);drawn.push(x)}}
+ prevImgs=drawn.map(x=>x[1]);renderDraw();$('again').hidden=false};
+$('go3').innerHTML=Object.entries(P3).map(([k,v])=>`<button type="button" data-w="${k}" aria-pressed="false"><img src="${im(v.img)}" alt=""><span>${v.n}</span></button>`).join('');
+$('go3').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;where=b.dataset.w;prevImgs=[];$('go3').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));doDraw()});
+$('again').addEventListener('click',doDraw);
+$('draw').addEventListener('click',e=>{const b=e.target.closest('button[data-raw]');if(!b)return;const ph=b.parentElement;const raw=ph.classList.toggle('f-nat');if(raw)ph.classList.remove('f-'+cur);else ph.classList.add('f-'+cur);b.textContent=raw?'Ver com edição':'Ver sem edição'});
+hooks.push(renderDraw);
+
+/* destaques */
+const ic={praia:'<path d="M2 14c3 0 3-3 6-3s3 3 6 3 3-3 6-3 2 1 2 1M2 18.5c3 0 3-3 6-3s3 3 6 3 3-3 6-3 2 1 2 1"/>',surf:'<path d="M17 3c-6 3-10 9-11 17l2 1c4-6 8-11 9-18z"/><path d="M9 15l3 2"/>',nat:'<circle cx="16.5" cy="7" r="2.3"/><path d="M4 12l5-3 4 3 3-2M2 17c3 0 3-2 6-2s3 2 6 2 3-2 6-2 2 1 2 1"/>',luta:'<path d="M7 10.5a5 5 0 0 1 10 0V15a4 4 0 0 1-4 4h-2a4 4 0 0 1-4-4z"/><path d="M17 12.5h1.5a2 2 0 0 1 0 4H17"/>',trilha:'<path d="M2 20 9 9l4 6 3-4 6 9z"/>',rio:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/>'};
+const hls=[['Praia','praia','pes-areia','#2a8aa6'],['Surf','surf','surf-onda','#0c4a5e'],['Natação','nat','natacao-bracada','#4fb3c9'],['Muay Thai','luta','muay-chute','#132126'],['Trilhas','trilha','trilha-vista','#2e6b4a'],['Rio','rio','praia-dois-irmaos','#ff5a36']];
+const svg=(k,c)=>`<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ic[k]}</svg>`;
+const cover=(h,s)=>s==='foto'?`<img src="${im(h[2])}" alt="">`:s==='cor'?`<div style="background:${h[3]}">${svg(h[1],'#fff')}</div>`:`<div style="background:#f3e9d8">${svg(h[1],'#0c4a5e')}</div>`;
+let cs='cor';
+$('cs').innerHTML=[['cor','Ícone colorido'],['foto','Foto'],['areia','Ícone areia']].map(s=>`<button type="button" data-s="${s[0]}">${s[1]}</button>`).join('');
+const drawH=()=>{const r=h=>`<div class="h"><div class="ring">${cover(h,cs)}</div>${h[0]}</div>`;$('hl').innerHTML=hls.map(r).join('');$('hls').innerHTML=hls.map(r).join('');$('cs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===cs))};
+$('cs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cs=b.dataset.s;drawH()}});
+drawH();
+
+/* pinterest */
+const pins=[['Fotos de costas na praia','fotos de costas na praia ideias'],['Pé na areia','feet in sand aesthetic'],['Surf feminino','surf girl photography'],['Natação','swimming aesthetic photography'],['Muay Thai','muay thai aesthetic girl'],['Trilha e vista','hiking photo ideas instagram'],['Feed de praia','beach instagram feed aesthetic'],['Poses naturais','candid poses beach']];
+$('chips').innerHTML=pins.map(p=>`<a href="${pinU(p[1])}" target="_blank" rel="noopener">${p[0]} ↗</a>`).join('');
+
+/* nome + @ */
+const store={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const nm=$('nm'),us=$('us');nm.value=store.get('malu.nome','Malu');us.value=store.get('malu.user','');
+const upd=()=>{const n=nm.value.trim()||'Malu';const u=us.value.trim().replace(/^@/,'').replace(/[^\w.]/g,'');
+ $('pn').textContent=n+' | praia, trilha & esporte';const shown=u||n.toLowerCase().normalize('NFD').replace(/[^\w.]/g,'')||'malu';
+ $('pu').textContent=shown;document.querySelectorAll('.un').forEach(e=>e.textContent=shown);
+ const a=$('real');if(u){a.hidden=false;a.href='https://www.instagram.com/'+encodeURIComponent(u)+'/';a.textContent='Abrir @'+u+' ↗'}else a.hidden=true;
+ store.set('malu.nome',nm.value);store.set('malu.user',us.value)};
+nm.addEventListener('input',upd);us.addEventListener('input',upd);upd();
+
+/* nota */
+const us2=$('us2');
+const upd2=()=>{const u=us2.value.trim().replace(/^@/,'').replace(/[^\w.]/g,'');const a=$('real2');if(u){a.hidden=false;a.href='https://www.instagram.com/'+encodeURIComponent(u)+'/';a.textContent='Abrir @'+u+' ↗'}else a.hidden=true};
+us2.value=store.get('malu.user','');us2.addEventListener('input',()=>{store.set('malu.user',us2.value);upd2()});upd2();
+let items=[];
+const typeOpts=k=>`<option value="">Tipo da foto…</option>`+order.map(t=>`<option value="${t}" ${t===k?'selected':''}>${T[t].n}</option>`).join('');
+const drawU=()=>{$('ug').innerHTML=items.map((x,i)=>`<figure><img src="${x.src}" alt="Foto ${i+1}"><figcaption>Foto ${i+1}</figcaption><select data-i="${i}" aria-label="Tipo da foto ${i+1}">${typeOpts(x.type)}</select></figure>`).join('')};
+$('ug').addEventListener('change',e=>{const i=e.target.dataset.i;if(i!==undefined)items[i].type=e.target.value});
+$('up').addEventListener('change',e=>{items.forEach(x=>x.blob&&URL.revokeObjectURL(x.src));items=[...e.target.files].slice(0,9).map(f=>({src:URL.createObjectURL(f),blob:1,type:''}));drawU();$('res').hidden=true});
+$('ex').addEventListener('click',()=>{items=grid.map(x=>({src:im(x[0]),type:x[2]}));['q1','q2','q3'].forEach(id=>$(id).checked=true);drawU();$('res').hidden=true});
+const load=s=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=s});
+const meas=img=>{const c=document.createElement('canvas');c.width=c.height=32;const x=c.getContext('2d');x.drawImage(img,0,0,32,32);const d=x.getImageData(0,0,32,32).data;let r=0,b=0,s=0,l=0;const n=d.length/4;
+ for(let i=0;i<d.length;i+=4){const R=d[i],G=d[i+1],B=d[i+2];r+=R;b+=B;s+=Math.max(R,G,B)-Math.min(R,G,B);l+=.299*R+.587*G+.114*B}return{w:(r-b)/n,s:s/n,l:l/n}};
+const sdv=a=>{const mu=a.reduce((p,c)=>p+c,0)/a.length;return Math.sqrt(a.reduce((p,c)=>p+(c-mu)**2,0)/a.length)};
+const fmt=v=>(Math.round(v*2)/2).toLocaleString('pt-BR');
+$('calc').addEventListener('click',async()=>{const R=$('res');
+ if(items.length<3){R.hidden=false;R.innerHTML='<div><h3>Faltam fotos</h3><p style="color:#cfe8ee;margin:0">Escolha pelo menos 3 fotos no passo 2 (o ideal são 9), ou toque em “Testar com o exemplo”.</p></div>';return}
+ let ms=[];try{const imgs=await Promise.all(items.map(x=>load(x.src)));ms=imgs.filter(Boolean).map(meas)}catch(e){ms=[]}
+ const tips=[];let cor=2,luz=1;
+ if(ms.length>=3){const sS=sdv(ms.map(m=>m.s)),sW=sdv(ms.map(m=>m.w));cor=(sS<=35?2:sS<=45?1.5:sS<=55?1:.5)+(sW<=60?1:sW<=70?.5:0);
+  const ok=ms.filter(m=>m.l>=55&&m.l<=205).length/ms.length;luz=ok>=.8?1:ok>=.6?.5:0;
+  if(cor<2.5)tips.push('A edição muda muito de uma foto para outra. Escolha um clima (seção “Climas”) e use a mesma predefinição ou o mesmo filtro em todas.');
+  if(luz<1)tips.push('Algumas fotos estão escuras demais ou claras demais. Prefira fotografar cedo ou no fim da tarde.')}
+ const ty=items.map(x=>x.type);const tagged=ty.filter(Boolean);
+ let rep=[];for(let i=0;i<ty.length;i++){if(!ty[i])continue;if(i%3<2&&ty[i+1]&&ty[i+1]===ty[i])rep.push([i,i+1]);if(ty[i+3]&&ty[i+3]===ty[i])rep.push([i,i+3])}
+ const dist=new Set(tagged).size;
+ let vari=(dist>=4?1.5:dist===3?1:dist===2?.5:0)+(rep.length===0?1.5:rep.length===1?1:rep.length===2?.5:0);
+ if(tagged.length<items.length)tips.unshift('Marque o tipo de todas as fotos no passo 2 para a nota de variedade ficar certa.');
+ if(rep.length)tips.push(`As fotos ${rep[0][0]+1} e ${rep[0][1]+1} são do mesmo tipo (${T[ty[rep[0][0]]].n}) e estão coladas no grid. Intercale com outro tipo.`);
+ if(tagged.length&&dist<4){const miss=order.filter(t=>!tagged.includes(t)).map(t=>T[t].n);tips.push('Experimente tipos que ainda não aparecem: '+miss.slice(0,3).join(', ')+'.')}
+ const q=['q1','q2','q3'].map(id=>$(id).checked);const perf=q.filter(Boolean).length;
+ if(!q[0])tips.push('Foto de perfil: use um retrato com o rosto bem visível e luz de fim de tarde.');
+ if(!q[1])tips.push('Bio: diga em uma linha o que você vive. Ex.: “surf cedo · natação · muay thai · trilha no fim de semana”.');
+ if(!q[2])tips.push('Destaques: escolha um estilo de capa (seção “Destaques”) e use em todas.');
+ const tot=Math.max(0,Math.min(10,cor+luz+vari+perf));
+ const [h,m]=tot>=8?['Parabéns!','O perfil está com padrão e chama atenção.']:tot>=5.5?['Está legal!','Falta pouco para ficar com cara de perfil caprichado.']:['Pode melhorar','Com os ajustes abaixo a nota sobe rápido.'];
+ if(!tips.length)tips.push('Continue assim. Para a próxima foto, use “Qual vai ser a próxima foto?”.');
+ const bar=(n,v,mx)=>`<div>${n}: ${fmt(v)} de ${mx}<i><b style="width:${v/mx*100}%"></b></i></div>`;
+ R.hidden=false;R.innerHTML=`<div><div class="score">${fmt(tot)}<small>/10</small></div><h3>${h}</h3><p style="color:#cfe8ee;margin:0">${m}</p></div><div><div class="bars">${bar('Cor e edição',cor,3)}${bar('Luz',luz,1)}${bar('Variedade de tipos',vari,3)}${bar('Perfil (foto, bio, destaques)',perf,3)}</div><h3 style="font-size:18px;margin-top:14px">Dicas</h3><ul>${tips.map(t=>`<li>${t}</li>`).join('')}</ul></div>`;
+ R.scrollIntoView({behavior:'smooth',block:'nearest'})});
+}
+</script>
+</body>
+</html>
