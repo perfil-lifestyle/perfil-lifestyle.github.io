@@ -38,6 +38,10 @@ nav a:hover{background:var(--areia)}
 
 /* hero */
 .hero{background:var(--mar);color:#fff}
+.hero{position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0 auto 0 0;width:min(62%,820px);background:url(img/malu-marca.jpg) center 22%/cover no-repeat;opacity:.16;filter:grayscale(1) contrast(1.1);mix-blend-mode:luminosity;-webkit-mask-image:linear-gradient(90deg,#000 35%,transparent 100%),linear-gradient(0deg,transparent 0,#000 25%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,#000 35%,transparent 100%),linear-gradient(0deg,transparent 0,#000 25%);mask-composite:intersect;pointer-events:none}
+.hero>*{position:relative;z-index:1}
+@media(max-width:860px){.hero::before{width:100%;opacity:.12}}
 .hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:clamp(28px,6vw,80px);align-items:center}
 .hero .lead{color:#bfe0e6}
 .hero button{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
