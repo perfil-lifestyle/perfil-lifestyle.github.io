@@ -901,9 +901,9 @@ function confete(){
   if(now-t0<4000&&box.classList.contains('on'))requestAnimationFrame(f);else x.clearRect(0,0,W,H)})(t0);
 }
 function check(){
- if(done)return;
+ if(done||store.get('parabensVisto',''))return;
  if(innerHeight+scrollY>=document.documentElement.scrollHeight-8&&scrollY>200){
-  done=true;box.classList.add('on');confete();clearTimeout(t);t=setTimeout(close,4500)}
+  done=true;store.set('parabensVisto','1');box.classList.add('on');confete();clearTimeout(t);t=setTimeout(close,4500)}
 }
 addEventListener('scroll',check,{passive:true});
 }
