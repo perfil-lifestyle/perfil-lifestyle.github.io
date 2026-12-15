@@ -200,6 +200,13 @@ a.real[hidden]{display:none}
 /* ideias por esporte */
 .filt{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin:22px 0 18px}
 .filt button{flex:none}
+.filt{scroll-margin-top:76px}
+.filt button[data-c=novo]{background:#1769d2;border-color:#1769d2;color:#fff;font-weight:700}
+.filt button[data-c=novo][aria-pressed=true]{background:#0d4fa8;border-color:#0d4fa8;color:#fff;box-shadow:inset 0 0 0 3px #8fc1ff}
+#novob{background:#fff;border:2px solid #1769d2;color:#1769d2;font-weight:700}
+#novob[hidden]{display:none}
+#novob span{display:inline-block;font-size:1.25em;line-height:1;margin-right:4px}
+@media(prefers-reduced-motion:no-preference){#novob.gira span{animation:gira .5s ease-out}@keyframes gira{to{transform:rotate(360deg)}}}
 .kit{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 @media(max-width:860px){.kit{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}.kit>*{flex:0 0 78%;scroll-snap-align:start}}
 .kc{position:relative;background:var(--bg);border-radius:20px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
@@ -413,7 +420,8 @@ footer{background:#0b1a20;color:#a9bcc0;font-size:14px}
     <h2>O que postar, esporte por esporte</h2>
     <p class="lead">Cada esporte rende 4 fotos: <b>antes</b>, <b>em movimento</b>, <b>depois</b> e um <b>detalhe</b>. Escolha o esporte e veja como tirar cada uma.</p>
     <div class="filt" id="filt" role="group" aria-label="Escolher esporte"></div>
-    <div class="kit" id="kit"></div>
+    <p class="note" id="novor" hidden style="margin:-6px 0 14px"></p>
+    <div class="kit" id="kit" aria-live="polite"></div>
     <div class="how2" id="how2"></div>
   </div>
 </section>
@@ -607,23 +615,68 @@ const K={
   ['Detalhe','trilha-tenis','O tênis sujo','Bem de perto, o tênis numa pedra ou na terra.','Detalhe para intercalar','hiking boots aesthetic'],
   ['Topo','trilha-vista','A vista lá de cima','Você pequena num canto, a cidade grande. Celular na altura da cintura.','Paisagem: a foto mais salva','mirante rio de janeiro pôr do sol'],
   ['Prêmio','trilha-cachoeira','A cachoeira','Você sentada de costas, olhando a queda d’água.','De costas','mulher sentada olhando cachoeira']]},
- novo:{n:'Ideias de novos esportes',q:'woman rock climbing gym',c:[
-  ['Escalada','esporte-escalada','Subir pela parede','Pendurada na parede, olhe para trás e sorria. Quem fotografa fica no chão, um pouco de lado.','Na academia de escalada','woman rock climbing gym','Cada parede é um quebra-cabeça, e chegar no topo é uma conquista.'],
-  ['Caiaque','esporte-caiaque','Remar com calma','Você de costas, com o remo no ar. Quem fotografa vai no caiaque de trás ou fica na margem.','Na água','woman kayaking','Um passeio na água no seu ritmo, com vista o tempo todo.'],
-  ['Patins','esporte-patins','Deslizar pela ciclovia','Quem fotografa fica agachado à frente e segura o botão quando você vier patinando.','Ao ar livre','rollerblading woman','Parece brincadeira e é treino. Ótimo para uma tarde com amigas.'],
-  ['Beach tennis','esporte-beach-tennis','Raquete na areia','Quem fotografa fica fora da quadra, de lado, segurando o botão na hora do golpe.','Na areia','beach tennis feminino','Jogo em dupla, rápido e divertido, com o pé na areia.'],
-  ['Skate','esporte-skate','Começar no skate','De pé, skate na mão, num lugar aberto. Quem fotografa fica um pouco abaixo, com o céu atrás.','Ao ar livre','woman holding skateboard','Equilíbrio, estilo e uma manobra nova para aprender de cada vez.'],
-  ['Tênis','esporte-tenis-quadra','Um dia de quadra','Sente encostada na rede, raquete do lado. Quem fotografa fica agachado, na sua altura.','Na quadra','tennis court photoshoot woman','Um esporte clássico, e a quadra já é um cenário pronto para foto.'],
-  ['Pilates','esporte-pilates','Força no aparelho','Durante o exercício, quem fotografa fica de lado e longe, para pegar o aparelho inteiro.','No estúdio','pilates reformer','Força e postura, num ritmo bem diferente dos treinos de impacto.'],
-  ['Yoga','esporte-yoga','Desacelerar no tapete','Numa postura que você goste. Quem fotografa fica de lado, na altura do chão.','Em casa ou no estúdio','yoga poses woman','Uma pausa na semana para alongar, respirar e cuidar da cabeça.']]}};
+ /* 40 esportes: aparecem 4 por rodada, sem repetir até passar por todos */
+ novo:{n:'Ideias de novos esportes',q:'canoa havaiana',c:[
+  ['Remada','novo-remada','Remar na canoa havaiana','Quem fotografa fica na proa, de frente para você, com a canoa amarela ou colorida aparecendo. Segure o botão na hora da remada.','No mar ou na lagoa','canoa havaiana','Remar em grupo, cedinho, com o sol nascendo. Treino e passeio ao mesmo tempo.','a'],
+  ['Stand up paddle','novo-sup','De pé sobre a água','De manhã, com o mar parado. Quem fotografa fica na areia, com zoom, pegando você e o horizonte.','No mar calmo','stand up paddle woman','Equilíbrio e calma, vendo a cidade de dentro do mar.','a'],
+  ['Remo','novo-remo','Barco fino, água lisa','Quem fotografa fica na margem, de longe. Você pequena no barco e o reflexo do céu ocupando a foto.','Na lagoa','rowing at sunrise','Trabalha o corpo inteiro num silêncio que nenhuma academia tem.','a'],
+  ['Caiaque','esporte-caiaque','Remar com calma','Você de costas, com o remo no ar. Quem fotografa vai no caiaque de trás ou fica na margem.','Na água','woman kayaking','Um passeio na água no seu ritmo, com vista o tempo todo.','a'],
+  ['Kitesurf','novo-kitesurf','Puxada pelo vento','Quem fotografa fica na areia, com zoom, e segura o botão quando você passar perto.','No mar com vento','woman kitesurfing','O vento faz a força e você voa sobre a água.','a'],
+  ['Windsurf','novo-windsurf','Uma vela só sua','Da areia, com zoom, pegando a vela inteira e o mar em volta.','No mar com vento','windsurfing','Mistura prancha e vela. Cada dia de vento é uma aula diferente.','a'],
+  ['Wakeboard','novo-wakeboard','Deslizar puxada pelo cabo','Quem fotografa fica na margem ou no barco e segura o botão na curva, quando a água espirra.','Na represa ou na lagoa','wakeboarding woman','Velocidade sem precisar esperar onda.','a'],
+  ['Vela','novo-vela','Um dia no veleiro','Sentada no barco, sem olhar para a câmera. No fim da tarde, com a luz de lado e as cordas aparecendo.','No mar','woman sailing boat','Aprender a ler o vento e ver o pôr do sol do meio do mar.','a'],
+  ['Rafting','novo-rafting','Descer o rio em grupo','Quem fotografa fica na margem, depois da corredeira, com o botão apertado. O capacete faz parte da foto.','No rio','rafting','Adrenalina em equipe, e todo mundo sai rindo e molhado.','a'],
+  ['Mergulho','novo-mergulho','O mundo lá embaixo','Com câmera à prova d’água, de baixo para cima: você contra a luz que entra na água.','No mar','mergulho com cilindro','Outro planeta a poucos metros da praia.','a'],
+  ['Snorkel','praia-mascara','Máscara e água clara','Do ombro para cima, máscara no rosto, com o sol de frente. Na água, celular só com capa própria.','No mar calmo','snorkel mask portrait','Precisa de pouco equipamento, e você já vê peixe no primeiro dia.','a'],
+  ['Beach tennis','esporte-beach-tennis','Raquete na areia','Quem fotografa fica fora da quadra, de lado, segurando o botão na hora do golpe.','Na areia','beach tennis feminino','Jogo em dupla, rápido e divertido, com o pé na areia.','b'],
+  ['Tênis','esporte-tenis-quadra','Um dia de quadra','Sente encostada na rede, raquete do lado. Quem fotografa fica agachado, na sua altura.','Na quadra','tennis court photoshoot woman','Um esporte clássico, e a quadra já é um cenário pronto para foto.','b'],
+  ['Padel','novo-padel','O jogo da quadra de vidro','Quem fotografa fica do lado de fora, com o celular encostado no vidro para não dar reflexo.','Na quadra','woman playing padel','Sempre em dupla e fácil de começar: no primeiro dia já dá jogo.','b'],
+  ['Badminton','novo-badminton','O salto na peteca','Quem fotografa agacha e aponta para cima. Segure o botão no salto, com o céu de fundo.','Na quadra ou no parque','woman playing badminton','Leve e muito rápido. Dá para jogar até no parque.','b'],
+  ['Tênis de mesa','novo-tenis-mesa','Reflexo puro','Quem fotografa fica na outra ponta da mesa, com zoom, focando no seu rosto na hora do saque.','Em lugar fechado','table tennis woman','Concentração total. É difícil jogar uma partida só.','b'],
+  ['Basquete','novo-basquete','Sozinha na quadra','De longe e de frente, com a cesta atrás de você. Corpo inteiro, quicando a bola.','Na quadra','woman playing basketball','Dá para treinar sozinha ou entrar num jogo no fim da tarde.','b'],
+  ['Vôlei de quadra','novo-volei-quadra','O saque','Quem fotografa fica de lado, perto, e segura o botão quando a bola subir.','Na quadra','vôlei feminino quadra','Jogo de time: cada ponto é comemorado em grupo.','b'],
+  ['Futebol','esporte-futebol','Na bola','Quem fotografa fica na lateral, agachado, e segura o botão quando você conduzir a bola.','No campo','woman playing soccer','Uma pelada por semana com amigas vira compromisso bom.','b'],
+  ['Golfe','novo-golfe','A tacada','Quem fotografa fica de lado, longe da linha da bola, e segura o botão do começo ao fim do movimento.','No campo','woman golf swing','Um esporte calmo, ao ar livre, que pede precisão.','b'],
+  ['Boliche','novo-boliche','A hora do strike','Quem fotografa fica de lado, agachado, pegando a bola saindo da mão e as luzes da pista.','Em lugar fechado','woman bowling','Plano perfeito para um dia de chuva com as amigas.','b'],
+  ['Arco e flecha','novo-arco','Mirar e soltar','Quem fotografa fica atrás de você, um pouco de lado, com o alvo aparecendo no fundo.','No clube ou ao ar livre','woman archery','Foco e respiração: o mundo some quando você mira.','b'],
+  ['Escalada','esporte-escalada','Subir pela parede','Pendurada na parede, olhe para trás e sorria. Quem fotografa fica no chão, um pouco de lado.','Na academia de escalada','woman rock climbing gym','Cada parede é um quebra-cabeça, e chegar no topo é uma conquista.','c'],
+  ['Rapel','novo-rapel','Descer ao lado da cachoeira','Quem fotografa fica embaixo, de longe. Você pequena na corda e a queda d’água enorme.','Na natureza, com guia','rapel cachoeira','Medo no começo, orgulho no final. A vista só existe dali.','c'],
+  ['Parapente','novo-parapente','Voar sobre a cidade','Do chão, com zoom, quando a vela passar colorida no céu. No voo, quem filma é o instrutor.','Voo duplo com instrutor','voo de parapente','Voo duplo não exige experiência, e o Rio visto de cima é inesquecível.','c'],
+  ['Paraquedismo','novo-paraquedas','O salto da vida','Quem fotografa espera no chão, com zoom, e pega você chegando. Depois, a foto do abraço.','Salto duplo com instrutor','woman skydiving','Uma história para contar para sempre.','c'],
+  ['Slackline','novo-slackline','Equilíbrio na fita','Quem fotografa fica na ponta da fita, bem baixo, com ela saindo da câmera até você.','Na praia ou no parque','woman slackline','Cabe na mochila e combina com fim de tarde na praia.','c'],
+  ['Skate','esporte-skate','Começar no skate','De pé, skate na mão, num lugar aberto. Quem fotografa fica um pouco abaixo, com o céu atrás.','Ao ar livre','woman holding skateboard','Equilíbrio, estilo e uma manobra nova para aprender de cada vez.','c'],
+  ['Patins','esporte-patins','Deslizar pela ciclovia','Quem fotografa fica agachado à frente e segura o botão quando você vier patinando.','Ao ar livre','rollerblading woman','Parece brincadeira e é treino. Ótimo para uma tarde com amigas.','c'],
+  ['Yoga','esporte-yoga','Desacelerar no tapete','Numa postura que você goste. Quem fotografa fica de lado, na altura do chão.','Em casa ou no estúdio','yoga poses woman','Uma pausa na semana para alongar, respirar e cuidar da cabeça.','d'],
+  ['Pilates','esporte-pilates','Força no aparelho','Durante o exercício, quem fotografa fica de lado e longe, para pegar o aparelho inteiro.','No estúdio','pilates reformer','Força e postura, num ritmo bem diferente dos treinos de impacto.','d'],
+  ['Dança','novo-danca','Aula de dança','No estúdio, perto da janela. Dance de verdade, e quem fotografa segura o botão.','No estúdio','woman dancing studio','Você sai leve, e nem parece que treinou.','d'],
+  ['Ginástica rítmica','novo-ginastica','Brincar com a fita','Fundo claro e liso. Segure o botão enquanto a fita desenha no ar.','Em lugar fechado','ginástica rítmica','Flexibilidade e movimento bonito. Existe turma para adultos iniciantes.','d'],
+  ['Tecido acrobático','novo-tecido','Pendurada no tecido','Quem fotografa fica de longe, pegando o tecido inteiro, de cima até embaixo.','No estúdio','tecido acrobático','Força e arte juntas. Cada figura nova é uma vitória.','d'],
+  ['Calistenia','novo-calistenia','Força com o próprio corpo','Na barra, corpo inteiro. Quem fotografa fica de lado, com o fundo o mais limpo possível.','Na praça ou na praia','calisthenics woman','Só precisa de uma barra, e toda praia tem uma.','d'],
+  ['Capoeira','novo-capoeira','Entrar na roda','Quem fotografa agacha na borda da roda e segura o botão no golpe, com os instrumentos atrás.','Na roda','capoeira mulher','Luta, dança e música numa coisa só. Mais brasileiro, impossível.','d'],
+  ['Jiu-jitsu','novo-jiu-jitsu','De quimono no tatame','Sentada no tatame depois do treino, ajeitando a faixa. Luz de lado, sem pose.','Na academia','jiu jitsu feminino','Técnica vale mais que força, e o Rio é a casa do esporte.','d'],
+  ['Esgrima','novo-esgrima','Tirando a máscara','Do peito para cima, no momento de tirar a máscara. Fundo liso.','No clube','woman fencing sport','Um duelo de estratégia, com um visual que ninguém mais tem no feed.','d'],
+  ['Hipismo','novo-hipismo','Passeio a cavalo','No fim da tarde, de lado, com o sol atrás do cavalo. Quem fotografa fica parado e longe, sem assustar o animal.','Na hípica ou no campo','woman horseback riding','A conexão com o cavalo é o melhor da aula.','d'],
+  ['Patinação no gelo','novo-patinacao-gelo','Inverno no meio do Rio','Quem fotografa fica fora da pista, com as luzes desfocadas atrás de você.','Na pista de gelo','woman ice skating','Diferente de tudo o que se faz numa cidade de praia.','d']]}};
 let cf='surf';
-$('filt').innerHTML=Object.entries(K).map(([k,v])=>`<button type="button" data-c="${k}">${v.n}</button>`).join('');
+$('filt').innerHTML=Object.entries(K).map(([k,v])=>`<button type="button" data-c="${k}">${v.n}</button>`).join('')+'<button type="button" id="novob" hidden><span aria-hidden="true">↻</span> Atualizar</button>';
 const kc=(x,i)=>`<article class="kc"><img src="${im(x[1])}" alt="" loading="lazy"><span class="stp"><i>${i+1}</i>${x[0]}</span><div class="b"><h3>${x[2]}</h3>${x[6]?`<p><b>Por que experimentar</b>${x[6]}</p>`:''}<p><b>Como tirar</b>${x[3]}</p><span class="fm">${x[4]}</span><a class="btn pin" href="${pinU(x[5])}" target="_blank" rel="noopener">Pinterest ↗</a></div></article>`;
-const drawI=()=>{const k=K[cf];$('kit').innerHTML=k.c.map(kc).join('');$('kit').scrollTo({left:0});
+/* rodízio dos novos esportes */
+const roda=()=>{const all=K.novo.c,N=all.length,mix=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]);
+ const has=new Set(all.map(x=>x[1]));let seen=(store.get('malu.novos','')||'').split(',').filter(n=>has.has(n));
+ const last=seen.slice(-4);if(N-seen.length<4)seen=[];
+ let left=mix(all.filter(x=>!seen.includes(x[1])));const livre=left.filter(x=>!last.includes(x[1]));if(livre.length>=4)left=livre;
+ const g={};left.forEach(x=>(g[x[7]]=g[x[7]]||[]).push(x));
+ const r=mix(Object.values(g)).sort((a,b)=>b.length-a.length).slice(0,4).map(a=>a[0]);
+ for(const x of left)if(r.length<4&&!r.includes(x))r.push(x);
+ seen.push(...r.map(x=>x[1]));store.set('malu.novos',seen.join(','));
+ $('novor').textContent=`Rodada ${Math.ceil(seen.length/4)} de ${Math.ceil(N/4)} · ${N} esportes para conhecer`;return mix(r)};
+const drawI=()=>{const k=cf==='novo'?{c:roda()}:K[cf];$('novob').hidden=$('novor').hidden=cf!=='novo';$('kit').innerHTML=k.c.map(kc).join('');$('kit').scrollTo({left:0});
  const star=k.c.find(x=>x[4]==='A estrela do post')||k.c[0];
  $('how2').innerHTML=cf==='novo'?`<div><h3>Qual deu vontade?</h3><p>Olhe as fotos e escolha uma em que você se imaginou. Faça uma aula experimental ou chame uma amiga para ir junto.</p></div><div><h3>A primeira vez rende post</h3><p>Fotografe a estreia do jeito que for: chegando, tentando e rindo no final. Esporte novo também é assunto novo no perfil.</p></div>`:`<div><h3>Jeito 1: uma de cada vez</h3><p>Poste primeiro “${star[2].toLowerCase()}”. Nos próximos posts, intercale as outras com fotos de outros assuntos. Uma saída rende várias semanas.</p></div><div><h3>Jeito 2: tudo num carrossel</h3><p>As 4 no mesmo post, nesta ordem. A capa (primeira) é a mais bonita.</p><div class="seq">${k.c.map((x,i)=>(i?'<span>→</span>':'')+`<img src="${im(x[1])}" alt="${x[0]}">`).join('')}</div></div>`;
- $('filt').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===cf))};
-$('filt').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cf=b.dataset.c;drawI()}});
+ $('filt').querySelectorAll('[data-c]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===cf))};
+$('filt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.id==='novob'){drawI();b.classList.remove('gira');void b.offsetWidth;b.classList.add('gira');return}
+ cf=b.dataset.c;drawI();if(cf==='novo')$('filt').scrollLeft=$('filt').scrollWidth});
 drawI();
 
 /* climas */
