@@ -607,17 +607,21 @@ const K={
   ['Detalhe','trilha-tenis','O tênis sujo','Bem de perto, o tênis numa pedra ou na terra.','Detalhe para intercalar','hiking boots aesthetic'],
   ['Topo','trilha-vista','A vista lá de cima','Você pequena num canto, a cidade grande. Celular na altura da cintura.','Paisagem: a foto mais salva','mirante rio de janeiro pôr do sol'],
   ['Prêmio','trilha-cachoeira','A cachoeira','Você sentada de costas, olhando a queda d’água.','De costas','mulher sentada olhando cachoeira']]},
- novo:{n:'Coisas novas',q:'woman running on beach',c:[
-  ['Stand up','standup','Stand up paddle','Mar parado de manhã. Foto da areia com zoom, ou do alto, você pequena no azul.','Paisagem','stand up paddle aerial view'],
-  ['Pedal','esporte-bike-sol','Pedal no fim de tarde','Silhueta contra o sol: quem fotografa fica de frente para o sol.','A estrela do post','cycling silhouette sunset beach'],
-  ['Treino','esporte-kettlebell','Treino funcional','Só as mãos e o peso, de cima ou de lado.','Detalhe para intercalar','kettlebell training photography'],
-  ['Com amigas','trilha-cachoeira2','Cachoeira em grupo','Grupo pequeno, de longe, com a cachoeira atrás (com autorização das suas amigas).','Momento','amigos na cachoeira']]}};
+ novo:{n:'Ideias de novos esportes',q:'woman rock climbing gym',c:[
+  ['Escalada','esporte-escalada','Subir pela parede','Pendurada na parede, olhe para trás e sorria. Quem fotografa fica no chão, um pouco de lado.','Na academia de escalada','woman rock climbing gym','Cada parede é um quebra-cabeça, e chegar no topo é uma conquista.'],
+  ['Caiaque','esporte-caiaque','Remar com calma','Você de costas, com o remo no ar. Quem fotografa vai no caiaque de trás ou fica na margem.','Na água','woman kayaking','Um passeio na água no seu ritmo, com vista o tempo todo.'],
+  ['Patins','esporte-patins','Deslizar pela ciclovia','Quem fotografa fica agachado à frente e segura o botão quando você vier patinando.','Ao ar livre','rollerblading woman','Parece brincadeira e é treino. Ótimo para uma tarde com amigas.'],
+  ['Beach tennis','esporte-beach-tennis','Raquete na areia','Quem fotografa fica fora da quadra, de lado, segurando o botão na hora do golpe.','Na areia','beach tennis feminino','Jogo em dupla, rápido e divertido, com o pé na areia.'],
+  ['Skate','esporte-skate','Começar no skate','De pé, skate na mão, num lugar aberto. Quem fotografa fica um pouco abaixo, com o céu atrás.','Ao ar livre','woman holding skateboard','Equilíbrio, estilo e uma manobra nova para aprender de cada vez.'],
+  ['Tênis','esporte-tenis-quadra','Um dia de quadra','Sente encostada na rede, raquete do lado. Quem fotografa fica agachado, na sua altura.','Na quadra','tennis court photoshoot woman','Um esporte clássico, e a quadra já é um cenário pronto para foto.'],
+  ['Pilates','esporte-pilates','Força no aparelho','Durante o exercício, quem fotografa fica de lado e longe, para pegar o aparelho inteiro.','No estúdio','pilates reformer','Força e postura, num ritmo bem diferente dos treinos de impacto.'],
+  ['Yoga','esporte-yoga','Desacelerar no tapete','Numa postura que você goste. Quem fotografa fica de lado, na altura do chão.','Em casa ou no estúdio','yoga poses woman','Uma pausa na semana para alongar, respirar e cuidar da cabeça.']]}};
 let cf='surf';
 $('filt').innerHTML=Object.entries(K).map(([k,v])=>`<button type="button" data-c="${k}">${v.n}</button>`).join('');
-const kc=(x,i)=>`<article class="kc"><img src="${im(x[1])}" alt="" loading="lazy"><span class="stp"><i>${i+1}</i>${x[0]}</span><div class="b"><h3>${x[2]}</h3><p><b>Como tirar</b>${x[3]}</p><span class="fm">${x[4]}</span><a class="btn pin" href="${pinU(x[5])}" target="_blank" rel="noopener">Pinterest ↗</a></div></article>`;
+const kc=(x,i)=>`<article class="kc"><img src="${im(x[1])}" alt="" loading="lazy"><span class="stp"><i>${i+1}</i>${x[0]}</span><div class="b"><h3>${x[2]}</h3>${x[6]?`<p><b>Por que experimentar</b>${x[6]}</p>`:''}<p><b>Como tirar</b>${x[3]}</p><span class="fm">${x[4]}</span><a class="btn pin" href="${pinU(x[5])}" target="_blank" rel="noopener">Pinterest ↗</a></div></article>`;
 const drawI=()=>{const k=K[cf];$('kit').innerHTML=k.c.map(kc).join('');$('kit').scrollTo({left:0});
  const star=k.c.find(x=>x[4]==='A estrela do post')||k.c[0];
- $('how2').innerHTML=`<div><h3>Jeito 1: uma de cada vez</h3><p>Poste primeiro “${star[2].toLowerCase()}”. Nos próximos posts, intercale as outras com fotos de outros assuntos. Uma saída rende várias semanas.</p></div><div><h3>Jeito 2: tudo num carrossel</h3><p>As 4 no mesmo post, nesta ordem. A capa (primeira) é a mais bonita.</p><div class="seq">${k.c.map((x,i)=>(i?'<span>→</span>':'')+`<img src="${im(x[1])}" alt="${x[0]}">`).join('')}</div></div>`;
+ $('how2').innerHTML=cf==='novo'?`<div><h3>Qual deu vontade?</h3><p>Olhe as fotos e escolha uma em que você se imaginou. Faça uma aula experimental ou chame uma amiga para ir junto.</p></div><div><h3>A primeira vez rende post</h3><p>Fotografe a estreia do jeito que for: chegando, tentando e rindo no final. Esporte novo também é assunto novo no perfil.</p></div>`:`<div><h3>Jeito 1: uma de cada vez</h3><p>Poste primeiro “${star[2].toLowerCase()}”. Nos próximos posts, intercale as outras com fotos de outros assuntos. Uma saída rende várias semanas.</p></div><div><h3>Jeito 2: tudo num carrossel</h3><p>As 4 no mesmo post, nesta ordem. A capa (primeira) é a mais bonita.</p><div class="seq">${k.c.map((x,i)=>(i?'<span>→</span>':'')+`<img src="${im(x[1])}" alt="${x[0]}">`).join('')}</div></div>`;
  $('filt').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===cf))};
 $('filt').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cf=b.dataset.c;drawI()}});
 drawI();
@@ -855,6 +859,11 @@ XP.esporte.push(
   ["Em movimento", "bike-por-do-sol-areia", "Bike no fim de tarde", "Pedale devagar na areia firme ou no calçadão, com o sol atrás. Quem fotografa fica baixo, de lado, e segura o botão.", "Esporte em ação", "woman riding bike beach"],
   ["Antes", "bike-capacete-pose", "De capacete, ao lado da bike", "Parada ao lado da bike, de capacete e óculos. Quem fotografa fica um pouco abaixo, corpo inteiro, com o céu atrás.", "Retrato: mostra o rosto", "woman standing with road bike"],
   ["Em movimento", "futevolei-silhueta", "Futevôlei no pôr do sol", "No fim da tarde, com o sol atrás da rede. Quem fotografa fica baixo, do outro lado, e segura o botão no chute: todo mundo vira silhueta.", "Esporte em ação", "futevôlei"]);
+XP.trilha.push(
+  ['Com amigas','trilha-cachoeira2','Cachoeira em grupo','Grupo pequeno, de longe, com a cachoeira atrás (com autorização das suas amigas).','Momento','amigos na cachoeira']);
+XP.esporte.push(
+  ['Pedal','esporte-bike-sol','Pedal no fim de tarde','Silhueta contra o sol: quem fotografa fica de frente para o sol.','A estrela do post','cycling silhouette sunset beach'],
+  ['Treino','esporte-kettlebell','Treino funcional','Só as mãos e o peso, de cima ou de lado.','Detalhe para intercalar','kettlebell training photography']);
 /* hyrox e futevôlei (Pexels) */
 XP.esporte.push(
   ['Em movimento','hyrox-treno-perto','A força no rosto','Durante o trenó, quem fotografa chega bem perto, de frente, na altura dos seus olhos. Não olhe para a câmera.','Retrato: mostra o rosto','hyrox woman'],
@@ -863,7 +872,7 @@ XP.esporte.push(
 const uniq=a=>{const s=new Set();return a.filter(x=>!s.has(x[1])&&s.add(x[1]))};
 const ALLI=[...Object.values(K).flatMap(k=>k.c),...XP.praia,...XP.trilha,...XP.esporte],nmI=(...ns)=>ns.map(n=>ALLI.find(x=>x[1]===n)).filter(Boolean);
 const P3={praia:{n:'Praia',img:'praia-dois-irmaos',pool:uniq([...K.praia.c,K.surf.c[0],K.surf.c[2],K.surf.c[3],...XP.praia,...nmI('surf-onda','surf-remando','surf-drone-onda','esporte-corrida','esporte-volei')])},
- trilha:{n:'Trilha',img:'trilha-vista',pool:uniq([...K.trilha.c,K.novo.c[3],...XP.trilha])},
+ trilha:{n:'Trilha',img:'trilha-vista',pool:uniq([...K.trilha.c,...XP.trilha])},
  /* só os esportes dela: surf, natação, muay thai, hyrox, corrida, futevôlei e bike, mais fotos de treino que servem para todos */
  esporte:{n:'Esporte',img:'muay-chute',pool:uniq([...K.surf.c,...K.nat.c,...K.muay.c,...K.hyrox.c,...K.fute.c,...nmI('hyrox-treno-perto','hyrox-bola-alta','futevolei-cabeca',
   'surf-prancha-cabeca','surf-drone-onda','surf-remando','surf-drone-mar','praia-parafina','praia-mergulho',
