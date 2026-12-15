@@ -587,6 +587,16 @@ const K={
   ['Em movimento','muay-chute','O chute','Corpo inteiro, de lado, a uns 3 metros. Segure o botão durante o chute e escolha a foto com a perna no alto.','A estrela do post','muay thai feminino chute'],
   ['Depois','muay-chute2','No fim do treino','Corpo inteiro com o ringue ao fundo, você ainda suada. Sem pose.','Foto vertical','muay thai feminino joelhada'],
   ['Detalhe','esporte-luva','As luvas','Luvas penduradas ou no banco, luz da janela de lado. Sem mostrar o nome da academia.','Detalhe para intercalar','muay thai gloves aesthetic']]},
+ hyrox:{n:'Hyrox',q:'hyrox woman',c:[
+  ['Antes','hyrox-remo','Aquecendo no remo','Quem fotografa fica de frente, agachado ao lado do aparelho, celular na altura do seu peito. Segure o botão quando você puxar.','Foto vertical','woman rowing machine gym'],
+  ['Em movimento','hyrox-treno','Empurrando o trenó','Quem fotografa fica na frente, bem baixo, uns 4 metros à frente do trenó. Segure o botão enquanto você vem empurrando.','A estrela do post','hyrox sled push'],
+  ['Depois','hyrox-depois','Recuperando o fôlego','Acabou a última estação: sente na bola e respire. Quem fotografa fica de lado, sem pedir pose.','Momento','woman resting after workout gym floor'],
+  ['Estação','hyrox-bola','O arremesso de bola','Quem fotografa fica de lado, agachado, e segura o botão do agachamento até a bola sair da mão.','Esporte em ação','hyrox wall balls']]},
+ fute:{n:'Futevôlei',q:'futevôlei feminino',c:[
+  ['Antes','esporte-volei','Chegando para o futevôlei','Bola na mão, chegando na quadra de areia. Celular na altura do peito, sol de lado.','Retrato: mostra o rosto','futevôlei feminino'],
+  ['Em movimento','futevolei-chute','O chute na beira do mar','Quem fotografa fica longe, celular na altura da cintura, com o mar no fundo. Segure o botão e escolha a foto com a perna no alto.','A estrela do post','futevôlei feminino'],
+  ['Depois','futevolei-silhueta','Última partida no pôr do sol','No fim da tarde, com o sol atrás da rede. Quem fotografa fica baixo, do outro lado, e segura o botão no chute: todo mundo vira silhueta.','Momento','futevôlei pôr do sol'],
+  ['Detalhe','futevolei-rede','A rede no fim da tarde','Chegue perto da rede e fotografe de lado, com o mar e a luz dourada no fundo. Não precisa ter ninguém na foto.','Detalhe para intercalar','beach volleyball net sunset']]},
  praia:{n:'Praia',q:'beach instagram feed',c:[
   ['Chegada','praia-dois-irmaos','A praia de longe','De pé no calçadão ou na pedra, celular na vertical. Céu em cima, mar embaixo.','Paisagem','ipanema dois irmãos'],
   ['Momento','praia-coco','O coco gelado','Coco na mão, braço esticado, mar desfocado atrás. Toque no coco na tela para focar.','Momento','holding coconut drink beach'],
@@ -845,12 +855,17 @@ XP.esporte.push(
   ["Em movimento", "bike-por-do-sol-areia", "Bike no fim de tarde", "Pedale devagar na areia firme ou no calçadão, com o sol atrás. Quem fotografa fica baixo, de lado, e segura o botão.", "Esporte em ação", "woman riding bike beach"],
   ["Antes", "bike-capacete-pose", "De capacete, ao lado da bike", "Parada ao lado da bike, de capacete e óculos. Quem fotografa fica um pouco abaixo, corpo inteiro, com o céu atrás.", "Retrato: mostra o rosto", "woman standing with road bike"],
   ["Em movimento", "futevolei-silhueta", "Futevôlei no pôr do sol", "No fim da tarde, com o sol atrás da rede. Quem fotografa fica baixo, do outro lado, e segura o botão no chute: todo mundo vira silhueta.", "Esporte em ação", "futevôlei"]);
+/* hyrox e futevôlei (Pexels) */
+XP.esporte.push(
+  ['Em movimento','hyrox-treno-perto','A força no rosto','Durante o trenó, quem fotografa chega bem perto, de frente, na altura dos seus olhos. Não olhe para a câmera.','Retrato: mostra o rosto','hyrox woman'],
+  ['Em movimento','hyrox-bola-alta','De olho na bola','Quem fotografa fica de lado, perto, com o celular um pouco abaixo do seu rosto. Segure o botão quando a bola subir.','Momento','hyrox wall balls'],
+  ['Em movimento','futevolei-cabeca','De cabeça','Alguém joga a bola alto e você cabeceia. Quem fotografa fica de lado, corpo inteiro, segurando o botão.','Esporte em ação','futevôlei feminino']);
 const uniq=a=>{const s=new Set();return a.filter(x=>!s.has(x[1])&&s.add(x[1]))};
 const ALLI=[...Object.values(K).flatMap(k=>k.c),...XP.praia,...XP.trilha,...XP.esporte],nmI=(...ns)=>ns.map(n=>ALLI.find(x=>x[1]===n)).filter(Boolean);
 const P3={praia:{n:'Praia',img:'praia-dois-irmaos',pool:uniq([...K.praia.c,K.surf.c[0],K.surf.c[2],K.surf.c[3],...XP.praia,...nmI('surf-onda','surf-remando','surf-drone-onda','esporte-corrida','esporte-volei')])},
  trilha:{n:'Trilha',img:'trilha-vista',pool:uniq([...K.trilha.c,K.novo.c[3],...XP.trilha])},
- /* só os esportes dela: surf, natação, muay thai, corrida, futevôlei e bike, mais fotos de treino que servem para todos */
- esporte:{n:'Esporte',img:'muay-chute',pool:uniq([...K.surf.c,...K.nat.c,...K.muay.c,...nmI(
+ /* só os esportes dela: surf, natação, muay thai, hyrox, corrida, futevôlei e bike, mais fotos de treino que servem para todos */
+ esporte:{n:'Esporte',img:'muay-chute',pool:uniq([...K.surf.c,...K.nat.c,...K.muay.c,...K.hyrox.c,...K.fute.c,...nmI('hyrox-treno-perto','hyrox-bola-alta','futevolei-cabeca',
   'surf-prancha-cabeca','surf-drone-onda','surf-remando','surf-drone-mar','praia-parafina','praia-mergulho',
   'esporte-largada','esporte-oculos-natacao',
   'muay-saco','muay-soco','muay-depois','muay-boxe',
@@ -872,12 +887,13 @@ const TY={};'praia-dois-irmaos praia-lendo-longe praia-nadando-cima praia-drone 
 Object.assign(TY,{'praia-retrato-dourado':'ret','praia-tenis-na-mao':'cost','praia-braco-ceu':'mom','praia-mar-por-do-sol':'ret','trilha-crista-verde':'pais','trilha-cachoeira-mata':'pais','trilha-cachoeira-bracos':'mom','trilha-cachoeira-mochila':'cost','surf-entrando':'cost','surf-prancha-rosa':'mom','corrida-beira-mar':'acao','muay-chute-saco':'acao','muay-joelhada':'acao'});
 Object.assign(TY,{"praia-chapeu-mar": "cost", "praia-chapeu-deitada": "det", "praia-coco-chapeu": "mom", "praia-oculos-chapeu": "ret", "praia-rindo-mar": "ret", "praia-vestido-onda": "mom", "praia-pulo-por-do-sol": "pais", "praia-canga-de-cima": "pais", "praia-guarda-sol-azul": "mom", "praia-amigas-abracadas": "cost", "trilha-pedra-mar-azul": "cost", "trilha-retrato-pedra": "ret", "trilha-poco-mata": "mom", "trilha-rosto-cachoeira": "ret", "trilha-pedra-poco": "cost", "trilha-bracos-morro": "pais", "trilha-campo-verde": "cost", "trilha-topo-por-do-sol": "mom", "trilha-flores-olhando": "ret", "trilha-subindo-pedras": "acao", "surf-de-cima": "acao", "surf-manobra": "acao", "surf-prancha-rosa-onda": "acao", "surf-sentada-prancha": "ret", "natacao-borda-oculos": "ret", "natacao-touca-sorriso": "ret", "natacao-mar-aberto": "acao", "muay-enfaixando": "mom", "muay-luvas-treino": "acao", "corrida-rua": "acao"});
 Object.assign(TY,{"praia-boiando-cristalina": "mom", "praia-estrela-mar": "pais", "praia-camisa-branca": "ret", "praia-indo-pro-mar": "cost", "praia-nevoa-reflexo": "pais", "praia-rede": "mom", "praia-contraluz-rede": "det", "praia-dancando-silhueta": "cost", "praia-vestido-danca": "acao", "praia-dois-irmaos-agua": "ret", "trilha-bandeira-rio": "cost", "trilha-bebendo-agua": "ret", "trilha-pausa-pedra": "mom", "trilha-cachoeira-grande": "pais", "trilha-cachoeira-nevoa": "cost", "trilha-sentada-cachoeira": "mom", "trilha-tronco-cachoeira": "ret", "trilha-pedra-por-do-sol": "cost", "trilha-vento-pedra": "mom", "trilha-capim-dourado": "cost", "muay-joelhada-aparador": "acao", "muay-luva-professor": "acao", "corrida-alongando-areia": "ret", "corrida-beira-nublada": "acao", "natacao-raia-cima": "acao", "surf-remando-cima": "pais", "surf-esperando-onda": "cost", "bike-por-do-sol-areia": "acao", "bike-capacete-pose": "ret", "futevolei-silhueta": "acao"});
+Object.assign(TY,{'hyrox-remo':'acao','hyrox-treno':'acao','hyrox-treno-perto':'ret','hyrox-bola':'acao','hyrox-bola-alta':'mom','hyrox-depois':'mom','futevolei-chute':'pais','futevolei-cabeca':'acao','futevolei-rede':'det'});
 /* sorteio pelos 6 tipos: 3 tipos diferentes por vez, de distâncias diferentes, no máximo 1 rosto; nada repete até ver tudo */
 const seenKey=w=>'malu.seen.'+w;
 const combos=(a,k)=>k===0?[[]]:a.flatMap((x,i)=>combos(a.slice(i+1),k-1).map(c=>[x,...c]));
 let rowWhy='';
 /* fotos parecidas entre si: nunca saem juntas, e evita repetir o grupo do sorteio anterior */
-const FAM=[['bike',/bike/],['cordas',/esporte-cordas/],['saco',/muay-(saco|soco)/],['lendo',/praia-lendo|praia-guarda-sol$/],['medit',/praia-meditacao/],['silh',/silhueta|por-do-sol|corrida-sol/],['alto',/praia-drone|nadando-cima|surf-drone|natacao-piscina|standup/],['pedra',/trilha-(penhasco|pedra|rocha-mar|azul|mirante|vista|vento|bracos|ceu)/],['pe',/trilha-(botas?|tenis)|pes-areia/],['agua',/trilha-(cachoeira|rio)/],['grupo',/trilha-(grupo|amigas|duas)/],['mata',/trilha-(mata|floresta|mochila|caminho|neblina|folhas|morro)/],['corre',/esporte-corrida$|praia-corrida/],['prancha',/praia-surf|praia-prancha2|surf-prancha-cabeca/],['luva',/esporte-luva|esporte-faixa|muay-boxe/],['melancia',/praia-melancia|praia-sorriso-areia|trilha-lanche/],['ponte',/trilha-(ponte|travessia)/],['remada',/praia-mergulho|surf-remando/],['raquete',/beach-tennis|esporte-raquete|tenis-quadra/],['yoga',/praia-yoga$|trilha-yoga-topo|esporte-yoga|esporte-alongamento/],['chao',/praia-(pegadas|chinelo|conchas)/]];
+const FAM=[['treno',/hyrox-treno/],['bolahx',/hyrox-bola/],['fute',/futevolei|esporte-volei|praia-volei/],['bike',/bike/],['cordas',/esporte-cordas/],['saco',/muay-(saco|soco)/],['lendo',/praia-lendo|praia-guarda-sol$/],['medit',/praia-meditacao/],['silh',/silhueta|por-do-sol|corrida-sol/],['alto',/praia-drone|nadando-cima|surf-drone|natacao-piscina|standup/],['pedra',/trilha-(penhasco|pedra|rocha-mar|azul|mirante|vista|vento|bracos|ceu)/],['pe',/trilha-(botas?|tenis)|pes-areia/],['agua',/trilha-(cachoeira|rio)/],['grupo',/trilha-(grupo|amigas|duas)/],['mata',/trilha-(mata|floresta|mochila|caminho|neblina|folhas|morro)/],['corre',/esporte-corrida$|praia-corrida/],['prancha',/praia-surf|praia-prancha2|surf-prancha-cabeca/],['luva',/esporte-luva|esporte-faixa|muay-boxe/],['melancia',/praia-melancia|praia-sorriso-areia|trilha-lanche/],['ponte',/trilha-(ponte|travessia)/],['remada',/praia-mergulho|surf-remando/],['raquete',/beach-tennis|esporte-raquete|tenis-quadra/],['yoga',/praia-yoga$|trilha-yoga-topo|esporte-yoga|esporte-alongamento/],['chao',/praia-(pegadas|chinelo|conchas)/]];
 const fam=n=>{for(const[k,re]of FAM)if(re.test(n))return k;return n};
 const doDraw=()=>{const pool=P3[where].pool,inPool=new Set(pool.map(x=>x[1]));
  let seen=new Set((store.get(seenKey(where),'')||'').split(',').filter(n=>inPool.has(n)));
@@ -925,7 +941,7 @@ $('cs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cs
 drawH();
 
 /* pinterest */
-const pins=[['Fotos de costas na praia','foto de costas na praia'],['Pé na areia','pé na areia foto'],['Surf feminino','surf feminino'],['Natação','freestyle swimming'],['Muay Thai','muay thai feminino'],['Trilha e vista','sitting on mountain viewpoint'],['Feed de praia','beach instagram feed'],['Poses naturais','woman laughing on beach']];
+const pins=[['Fotos de costas na praia','foto de costas na praia'],['Pé na areia','pé na areia foto'],['Surf feminino','surf feminino'],['Natação','freestyle swimming'],['Muay Thai','muay thai feminino'],['Hyrox','hyrox woman'],['Futevôlei','futevôlei feminino'],['Trilha e vista','sitting on mountain viewpoint'],['Feed de praia','beach instagram feed'],['Poses naturais','woman laughing on beach']];
 $('chips').innerHTML=pins.map(p=>`<a href="${pinU(p[1])}" target="_blank" rel="noopener">${p[0]} ↗</a>`).join('');
 
 /* nome + @ */
